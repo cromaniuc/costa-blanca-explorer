@@ -147,7 +147,7 @@ def selected_base(r):
     if re.search(r'mercadillo|mercado|feria',n):return 'market'
     return None
 
-def enhance(data,raw=None,beni_raw=None):
+def enhance(data,raw=None,beni_raw=None,fetch=get):
     today=data['updated']
     old=[r for r in data['records'] if not r.get('weekend_record')]
     for r in old:
@@ -173,6 +173,15 @@ def enhance(data,raw=None,beni_raw=None):
         status['benidorm']=None
     for r in picks:
         r['weekend_record']=True;r['discovery']=True
+    import municipal
+    for key,read in (('torrevieja',municipal.torrevieja),('campello',municipal.campello)):
+        try:
+            extra=municipal.new_only(read(fetch,today),old+picks)
+            picks+=extra;status[key]=today
+            print(key,'activities added:',len(extra))
+        except Exception as e:
+            print(key,'source unavailable:',e)
+            status[key]=None
     data['records']=old+picks
     data['counts']['event']=sum(x['kind']=='event' for x in data['records'])
     data['weekend']={'editorial_checked':CHECKED,'sources':status}

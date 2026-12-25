@@ -81,6 +81,15 @@ def category(title,location,rawtype=''):
     return 'other','unknown'
 
 
+# Accents that arrive broken in the PATIVEL layer. Only names that are certain are corrected.
+BEACH_NAMES={'Segundo Montaoar':'Segundo Montañar','El Andragr':'El Andragó','El Asparallc':'El Asparalló','Calas del Cabo Peaas':'Calas del Cabo Peñas','Cala Capitcn':'Cala Capitán','El Moj':'El Mojón','Cala del Mojan':'Cala del Mojón','Playa del R o':'Playa del Río','Tno Ximo':'Tío Ximo','Carabassn':'Carabassí','Mar azil':'Mar Azul','Playa de los Nrufragos (Playa de Poniente)':'Playa de los Náufragos (Playa de Poniente)','Platja del Rac':'Platja del Racó','Platja del RacS':'Platja del Racó','Cala del Mallorque':'Cala del Mallorquí','El Torres (Playa del Rao Torres)':'El Torres (Playa del Río Torres)','El Acequian':'El Acequión','Morelll':'Morelló','Cala del Rincon (Los Jesuatas, El Conde)':'Cala del Rincón (Los Jesuitas, El Conde)','Platja del Molins (Rac de la Alberca, L\'Estanyo)':'Platja del Molins (Racó de la Alberca, L\'Estanyo)'}
+
+
+def split_names(value):
+    """Split on commas, except inside parentheses."""
+    return [n for n in (' '.join(x.split()) for x in re.split(r',(?![^(]*\))',value or '')) if n]
+
+
 def record_id(kind,*parts):return kind+'-'+hashlib.sha256('|'.join(map(str,parts)).encode()).hexdigest()[:14]
 
 
@@ -119,10 +128,10 @@ def main():
     for item in b['features']:
         r=item['attributes'];mun=re.sub(r'_\d+.*$','',r['nomb']);town=COAST.get(mun)
         if not town:continue
-        for name in (r['playas'] or '').split(','):
-            name=name.strip();key=(town,c.norm(name))
+        for name in split_names(r['playas']):
+            key=(town,c.norm(name))
             if not name or key in seen:continue
-            seen.add(key);records.append(dict(id=record_id('beach',town,c.norm(name)),kind='beach',title=name,town=town,category='beach',setting='outdoor',coord=TOWNS.get(town),precision='town',source='beaches',url='https://datos.gob.es/es/catalogo/a10002983-pativel-catalogo-de-playas-de-la-comunitat-valenciana'))
+            seen.add(key);records.append(dict(id=record_id('beach',town,c.norm(name)),kind='beach',title=BEACH_NAMES.get(name,name),town=town,category='beach',setting='outdoor',coord=TOWNS.get(town),precision='town',source='beaches',url='https://datos.gob.es/es/catalogo/a10002983-pativel-catalogo-de-playas-de-la-comunitat-valenciana'))
     counts={kind:sum(r['kind']==kind for r in records) for kind in ('event','heritage','trail','beach')}
     if counts['heritage']<800 or counts['trail']<80 or counts['beach']<50:raise RuntimeError('Unexpected incomplete snapshot: '+str(counts))
     output={'updated':today,'counts':counts,'towns':TOWNS,'records':records}

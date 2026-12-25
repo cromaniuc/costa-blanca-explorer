@@ -21,8 +21,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Test the agenda readers
+        run: python -m unittest
       - name: Refresh public data
-        if: github.event_name != 'push'
+        # A code push still deploys, with the checked-in snapshot, if a source is down
+        continue-on-error: ${{ github.event_name == 'push' }}
         run: python refresh.py
       - name: Prepare public site
         run: |

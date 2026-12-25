@@ -8,7 +8,7 @@ A bilingual, independent, non-commercial public-data explorer for Alicante provi
 
 ## Refresh
 
-`python refresh.py` fetches official sources sequentially, validates basic structures, deduplicates factual records, converts registered heritage coordinates from UTM 30N, and atomically replaces `data.json`. A failed refresh exits nonzero and the deployment workflow must not replace the live data. GitHub Actions deploys the checked-in snapshot on code pushes and attempts a fresh build daily and on manual workflow dispatch. Schedule delays or upstream format changes are possible; check the displayed last updated date. The snapshot can still be browsed if weather or maps are unavailable.
+`python refresh.py` fetches official sources sequentially, validates basic structures, deduplicates factual records, converts registered heritage coordinates from UTM 30N, and atomically replaces `data.json`. A failed refresh exits nonzero and the deployment workflow must not replace the live data. GitHub Actions refreshes the data on every code push, daily and on manual dispatch. If a refresh fails on a code push, the checked-in snapshot is deployed instead. Schedule delays or upstream format changes are possible; check the displayed last updated date. The snapshot can still be browsed if weather or maps are unavailable.
 
 ## Attribution / data quality
 
@@ -29,4 +29,10 @@ The default view starts on the upcoming weekend with a narrow, prioritized disco
 
 On top of the original daily feeds, the refresh reads limited factual activity listings from the official Calpe and Benidorm municipal agendas. Benidorm's [transparency ordinance](https://contenidos.benidorm.org/sites/default/files/documentos/ordenanza_de_transparencia_benidorm.pdf) describes reuse of public information subject to its conditions. These are source links and selected facts, not copied posters or promotional descriptions. If either additional source fails, it is marked unavailable without blocking the other sources. Longer calendars are labelled as programmes, not guaranteed daily openings.
 
-Selected editorial plans in weekend.py were individually checked on 25 December 2026 against municipal programmes and museum schedules. They expire automatically and must be reviewed or replaced manually; there is no automated editorial verification or guaranteed comprehensive coverage. The regional tourism portal explicitly limits reproduction; the site links to it rather than ingesting its full feed. Free and booking tags only indicate known source facts, not availability. 
+Selected editorial plans in weekend.py were individually checked on 25 December 2026 against municipal programmes and museum schedules. They expire automatically and must be reviewed or replaced manually; there is no automated editorial verification or guaranteed comprehensive coverage. The regional tourism portal explicitly limits reproduction; the site links to it rather than ingesting its full feed. Free and booking tags only indicate known source facts, not availability.
+
+## Municipal agendas
+
+`municipal.py` reads dated activities from the public agendas of [Torrevieja](https://turismo.torrevieja.es/es/eventos/agenda-de-eventos) and [El Campello](https://elcampello.es/index.php?s=agenda) during the daily refresh. It keeps only facts (title, dates, start time, place, price) and never descriptions or images. If either page fails or changes format, that source is skipped and the rest of the refresh continues. Neither town publishes an open licence for its agenda: Torrevieja's notice allows downloads for private, non-commercial use, and El Campello reserves its rights and allows links to its home page only, so its activities link there. Ask both councils before any commercial use.
+
+The Museo del Mar in Santa Pola and Dénia's tourism site are not read automatically, because their legal notices forbid reusing content without written permission. `python -m unittest` tests the readers.
