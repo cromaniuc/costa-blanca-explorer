@@ -28,6 +28,9 @@ jobs:
         run: |
           mkdir -p _site
           cp -r index.html es.html style.css app.js data.json icon.svg og.png fonts leaflet.js leaflet.css leaflet-license.txt robots.txt sitemap.xml _site/
+          # Version the assets so browsers never pair new HTML with cached CSS or JS
+          sed -i "s/href=\"style.css\"/href=\"style.css?v=${GITHUB_SHA::8}\"/; s/src=\"app.js\"/src=\"app.js?v=${GITHUB_SHA::8}\"/" _site/index.html _site/es.html
+          grep -q "app.js?v=" _site/index.html && grep -q "style.css?v=" _site/es.html
           python -c "import json; d=json.load(open('_site/data.json')); assert len(d['records']) > 1000; print(d['counts'],d['updated'])"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
