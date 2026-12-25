@@ -3,103 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Costa Blanca Explorer: what to do this weekend in Alicante</title>
-<meta name="description" content="What’s on this weekend in Alicante and the Costa Blanca, day by day: fairs, family activities, guided visits, beaches and trails.">
-<meta name="theme-color" content="#ffffff">
+<title>Costa Blanca Explorer: what’s on in Alicante</title>
+<meta name="description" content="What’s on in Alicante and the Costa Blanca, day by day and on the map, with beaches, walking routes and heritage sites.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://cromaniuc.github.io/costa-blanca-explorer/">
 <link rel="alternate" hreflang="en" href="https://cromaniuc.github.io/costa-blanca-explorer/">
 <link rel="alternate" hreflang="es" href="https://cromaniuc.github.io/costa-blanca-explorer/es.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cromaniuc.github.io/costa-blanca-explorer/">
-<meta property="og:title" content="Costa Blanca Explorer: what to do this weekend in Alicante">
-<meta property="og:description" content="What’s on this weekend in Alicante and the Costa Blanca, day by day: fairs, family activities, guided visits, beaches and trails.">
+<meta property="og:title" content="Costa Blanca Explorer: what’s on in Alicante">
+<meta property="og:description" content="What’s on in Alicante and the Costa Blanca, day by day and on the map, with beaches, walking routes and heritage sites.">
 <meta property="og:image" content="https://cromaniuc.github.io/costa-blanca-explorer/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="data.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
 </head>
 <body>
-<a class="skip" href="#results">Skip to the plans</a>
-<header class="sitehead"><div class="wrap">
-  <a class="brand" href="./">Costa Blanca Explorer</a>
-  <nav class="nav" aria-label="Main"><a href="#events"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8 3.5v4M16 3.5v4"/></svg>What’s on</a><a href="#explore"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-11 4 6 2.500-3.500L21 19z"/></svg>Explore</a><a href="#plan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/></svg>Plan my day</a><a href="#saved"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17l-6-4.600-6 4.600z"/></svg>Saved</a></nav>
+<a class="skip" href="#results">Skip to the list</a>
+<header class="bar">
+  <a class="brand" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#0a5cff" d="M0 0h64v64H0z"/><circle cx="32" cy="29" r="12" fill="#fff"/><path fill="#0a5cff" d="M0 33h64v31H0z"/><path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" d="M14 40c6-5 12-5 18 0s12 5 18 0M20 50c4-3.300 8-3.300 12 0s8 3.300 12 0"/></svg>Costa Blanca Explorer</a>
+  <nav class="nav" aria-label="Main"><a href="#events"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500v4M16 3.500v4"/></svg>What’s on</a><a href="#explore"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 14.500c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>Places</a><a href="#plan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/></svg>Plan</a><a href="#saved"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17l-6-4.600-6 4.600z"/></svg>Saved</a></nav>
   <a class="lang" href="es.html" lang="es" hreflang="es">Español</a>
-</div></header>
-<main>
-<section class="hero" id="hero">
-  <svg class="art" viewBox="0 0 1440 500" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-    <circle class="sun" cx="905" cy="118" r="52" fill="#ffd54a"/>
-    <path fill="#a9cdf0" d="M380 372l90-52 70 22 110-78 84 46 96-30 130 92z"/>
-    <path fill="#1450c8" d="M0 366h1440v134H0z"/>
-    <path fill="#fff" d="M742 340h34V372h-34z"/><path fill="#e3ecf8" d="M772 326h26V372h-26z"/><path fill="#fff" d="M796 344h40V372h-40z"/><path fill="#fff" d="M850 322h30V372h-30z"/><path fill="#e3ecf8" d="M878 338h36V372h-36z"/><path fill="#e3ecf8" d="M700 350h44V372h-44z"/><path fill="#fff" d="M660 356h42V372h-42z"/><path fill="#1450c8" d="M826 338a13 13 0 0 1 26 0z"/><path fill="#fff" d="M826 338h26v34h-26z"/>
-    <path fill="#e8b48c" d="M880 372l66-34 34-62 40-22 26-92 44-46 58 8 52 34 40 66 66 40 34 66 50 42z"/>
-    <path fill="#c27a58" d="M1090 116l58 8 52 34 40 66 66 40 34 66 50 42h-190l-30-78 22-64-42-52z"/>
-    <path fill="#f6d3b0" d="M1046 162l44-46-10 62-34 40-18 74-48 30-34 16 34-62 40-22z"/>
-    <path fill="#4c8a4e" d="M880 372l66-34 60-4 52 22 74-10 60 26z"/>
-    <path fill="none" stroke="#7fb0f5" stroke-width="3" stroke-linecap="round" d="M90 392h70M250 404h110M520 390h60M700 402h90M1010 392h120M1230 404h80"/>
-    <path fill="#fff" d="M560 384V338l28 46zM554 384v-34l-18 34zM530 388h64l-10 10h-46z"/>
-    <path fill="#10214d" d="M0 424h1440v76H0z"/>
-    <g fill="none"><path d="M-60 430q30-22 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0" stroke="#fff" stroke-width="10"/><path d="M-60 445q30-22 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0" stroke="#cf2f25" stroke-width="10"/><path d="M-60 460q30-22 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0" stroke="#fff" stroke-width="10"/><path d="M-60 475q30-22 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0" stroke="#10214d" stroke-width="10"/><path d="M-60 490q30-22 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0" stroke="#fff" stroke-width="10"/><path d="M-60 505q30-22 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0" stroke="#cf2f25" stroke-width="10"/></g>
-  </svg>
-  <div class="wrap"><h1 id="title">What to do this weekend</h1><p id="intro">Fairs, family activities, guided visits and walks across Alicante province.</p></div>
-</section>
-<section class="wrap tools">
-  <div id="planner" hidden>
-    <div class="planform">
-      <div><label for="origin">Starting town</label><select id="origin"></select></div>
-      <div><label for="planDate">Date</label><input id="planDate" type="date"></div>
-      <div><label for="radius">Distance</label><select id="radius"><option value="15">15 km</option><option value="30" selected>30 km</option><option value="60">60 km</option><option value="100">100 km</option></select></div>
-      <div><label for="interest">Interested in</label><select id="interest"><option value="all">Everything</option><option value="family">Family</option><option value="culture">Culture</option><option value="outdoor">Outdoors</option><option value="beach">Beaches</option></select></div>
-      <button id="makePlan" class="btn main" type="button">Check the weather</button>
-    </div>
-    <div id="weather" class="weather" role="status" hidden></div>
-    <p class="note">Distances are straight lines from the town centre, not driving times. Check opening hours and prices with the organizer.</p>
+</header>
+<div class="panes">
+<main class="list">
+  <div class="head"><h1 id="title">This weekend</h1><p id="intro" role="status">In Alicante and the Costa Blanca</p></div>
+  <div class="find" id="find">
+    <div class="box"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input id="search" type="search" placeholder="Search" aria-label="Search plans, places and towns"></div>
+    <button class="sq" id="filter" type="button" aria-label="Filters"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.500"/><circle cx="8" cy="16" r="2.500"/></svg><b id="badge" hidden></b></button>
   </div>
-  <div class="finder" id="finder">
-    <div class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input id="search" type="search" placeholder="Search plans, towns, venues" aria-label="Search"></div>
-    <select id="townFilter" aria-label="Town"></select>
-    <div class="more-filters" id="moreFilters">
-      <select id="settingFilter" aria-label="Indoors or outdoors"></select>
-      <select id="priceFilter" aria-label="Price"></select>
-      <select id="sort" aria-label="Order"></select>
-    </div>
-    <button id="filterToggle" class="btn" type="button" aria-expanded="false" aria-controls="moreFilters"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>Filters</span></button>
-    <button id="mapToggle" class="btn" type="button" aria-pressed="false" aria-controls="mapPanel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span id="mapLabel">Map</span></button>
+  <div class="plan" id="plan" hidden>
+    <div class="field" id="originField"><label for="origin">Starting from</label><select id="origin"></select></div>
+    <div class="field" id="planDateField"><label for="planDate">Day</label><input id="planDate" type="date"></div>
+    <div class="field" id="radiusField"><label for="radius">Within</label><select id="radius"><option value="15">15 km</option><option value="30" selected>30 km</option><option value="60">60 km</option><option value="100">100 km</option></select></div>
+    <div class="field" id="interestField"><label for="interest">Interested in</label><select id="interest"><option value="all">Everything</option><option value="family">Family</option><option value="culture">Culture</option><option value="outdoor">Outdoors</option><option value="beach">Beaches</option></select></div>
+    <div id="weather" role="status" hidden></div>
   </div>
-  <div class="tabs dates" id="dateTabs" role="group" aria-label="Dates"></div>
-  <div class="tabs cats" id="categoryTabs" role="group" aria-label="Type of plan"></div>
-  <div class="status"><span id="resultCount" role="status"></span><span id="freshness"></span><span id="priceNote">Prices appear only when the organizer publishes them</span><button id="reset" type="button" hidden>Clear filters</button></div>
-  <div id="mapPanel" hidden><div id="map" role="region" aria-label="Map of the plans shown"></div><p class="note">Most markers sit at the town centre, not at the exact venue.</p></div>
-</section>
-<div id="results"><noscript><p class="wrap empty">This page needs JavaScript to list the plans. The local calendars below work without it.</p></noscript></div>
-<div class="morewrap" hidden><button id="more" class="btn" type="button">Show more</button></div>
+  <div class="stick" id="stick"><div class="rail" id="days" role="group" aria-label="Day"></div><div class="rail chips" id="cats" role="group" aria-label="Type"></div></div>
+  <div id="results"><noscript><p class="empty">This page needs JavaScript to list the plans.</p></noscript></div>
 </main>
-<svg class="mosaic" viewBox="0 0 1440 64" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#10214d" d="M0 16h1440v48H0z"/><g fill="none"><path d="M-60 16q30-22 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0" stroke="#fff" stroke-width="9"/><path d="M-60 30q30-22 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0" stroke="#cf2f25" stroke-width="9"/><path d="M-60 44q30-22 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0" stroke="#fff" stroke-width="9"/><path d="M-60 58q30-22 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0" stroke="#10214d" stroke-width="9"/></g></svg>
-<footer id="sources"><div class="wrap">
-  <div><h2>Where this comes from</h2>
-  <p>We list facts from local calendars (names, dates, places) and link to the organizer. Walking routes, beaches and heritage come from open data. Public calendars are not necessarily open-licensed. Dates, distances and categories are indicative.</p></div>
-  <div class="sourcelinks">
-    <a href="https://www.comunitatvalenciana.com/es/eventos" target="_blank" rel="noopener">Regional tourism calendar</a>
-    <a href="https://benidorm.org/es/agenda" target="_blank" rel="noopener">Benidorm agenda</a>
-    <a href="https://www.calpe.es/es/eventos/calendario" target="_blank" rel="noopener">Calpe agenda</a>
-    <a href="https://turismo.torrevieja.es/es/eventos/agenda-de-eventos" target="_blank" rel="noopener">Torrevieja agenda</a>
-    <a href="https://denia.net/agenda-denia/" target="_blank" rel="noopener">Dénia agenda</a>
-    <a href="https://elcampello.es/index.php?s=agenda" target="_blank" rel="noopener">El Campello agenda</a>
-    <a href="https://museodelmarsantapola.com/eventos/" target="_blank" rel="noopener">Santa Pola museum</a>
-    <a href="https://www.santjoandalacant.es/eventos/" target="_blank" rel="noopener">Sant Joan agenda</a>
-    <a href="https://www.alicante.es/es/agenda" target="_blank" rel="noopener">Ayuntamiento de Alicante</a>
-    <a href="https://www.agendacultural.org/es" target="_blank" rel="noopener">Agenda Cultural de Alicante</a>
-    <a href="https://www.costablanca.org/es/inspire/events-agenda" target="_blank" rel="noopener">Costa Blanca Tourism</a>
-    <a href="https://dadesobertes.gva.es/es/dataset/cul-agc-ivc" target="_blank" rel="noopener">Institut Valencià de Cultura (CC BY)</a>
-    <a href="https://dadesobertes.gva.es/dataset/hac-bie-inmuebles" target="_blank" rel="noopener">Patrimonio Cultural (CC BY)</a>
-    <a href="https://dadesobertes.gva.es/dataset/red-de-senderos-de-la-comunitat-valenciana" target="_blank" rel="noopener">Red de Senderos (CC BY)</a>
-    <a href="https://datos.gob.es/es/catalogo/a10002983-pativel-catalogo-de-playas-de-la-comunitat-valenciana" target="_blank" rel="noopener">PATIVEL beaches (CC BY)</a>
-    <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo (CC BY 4.0)</a>
+<aside class="map" id="pane" aria-label="Map"><div id="map"></div></aside>
+</div>
+<button class="fab" id="fab" type="button" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span id="fabLabel">Map</span></button>
+<footer>
+  <p>An independent, non-commercial guide. Dates and places come from the sources below and can change, so check with the organizer. Map positions are usually the town centre, and distances are in a straight line. <span id="updated"></span></p>
+  <nav aria-label="Sources"><a href="https://www.agendacultural.org/es" target="_blank" rel="noopener">Agenda Cultural de Alicante</a><a href="https://benidorm.org/es/agenda" target="_blank" rel="noopener">Ayuntamiento de Benidorm</a><a href="https://www.calpe.es/es/eventos/calendario" target="_blank" rel="noopener">Ayuntamiento de Calpe</a><a href="https://dadesobertes.gva.es/es/dataset/cul-agc-ivc" target="_blank" rel="noopener">Institut Valencià de Cultura (CC BY)</a><a href="https://dadesobertes.gva.es/dataset/hac-bie-inmuebles" target="_blank" rel="noopener">Heritage (GVA, CC BY)</a><a href="https://dadesobertes.gva.es/dataset/red-de-senderos-de-la-comunitat-valenciana" target="_blank" rel="noopener">Trails (GVA, CC BY)</a><a href="https://datos.gob.es/es/catalogo/a10002983-pativel-catalogo-de-playas-de-la-comunitat-valenciana" target="_blank" rel="noopener">Beaches (GVA, CC BY)</a><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo (CC BY)</a><a href="https://github.com/cromaniuc/costa-blanca-explorer" target="_blank" rel="noopener">GitHub</a></nav>
+</footer>
+<dialog id="sheet" aria-label="Details"></dialog>
+<dialog id="filters" aria-label="Filters"><div class="sheet">
+  <div class="top"><h2>Filters</h2><button class="x" id="fclose" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="stack">
+    <div class="field" id="townField"><label for="town">Town</label><select id="town"></select></div>
+    <div class="field" id="settingField"><label for="setting">Indoors or outdoors</label><select id="setting"></select></div>
+    <div class="field" id="priceField"><label for="price">Price</label><select id="price"></select></div>
+    <div class="field" id="sortField"><label for="sort">Order</label><select id="sort"></select></div>
   </div>
-  <p class="legal"><span>An independent, non-commercial project</span><a href="https://github.com/cromaniuc/costa-blanca-explorer" target="_blank" rel="noopener">GitHub</a></p>
-</div></footer>
+  <div class="acts" style="grid-template-columns:1fr 1fr"><button class="btn" id="reset" type="button">Clear</button><button class="btn main" id="done" type="button" style="grid-column:auto">Show plans</button></div>
+</div></dialog>
 </body>
 </html>

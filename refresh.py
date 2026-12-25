@@ -9,13 +9,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 import collector as c
 
 ROOT=Path(__file__).resolve().parent
 SITE=ROOT/'site' if (ROOT/'site').exists() else ROOT
-TOURISM='https://www.costablanca.org/es/inspire/events-agenda'
 BEACHES='https://carto.icv.gva.es/arcgis/rest/services/tm_infraestructuras/ordenacion_territorial/MapServer/33/query?'+urllib.parse.urlencode({'where':'1=1','outFields':'id,nomb,playas,nr_tramo','returnGeometry':'false','f':'json'})
 COAST={'Alacant':'Alicante','Torrevieja':'Torrevieja','La Vila':'Villajoyosa','Denia':'Dénia','Orihuela':'Orihuela','Campello':'El Campello','Altea':'Altea','Calp':'Calpe','Santa Pola':'Santa Pola','Xabia':'Jávea','Pilar de la Horadada':'Pilar de la Horadada','Guardamar del Segura':'Guardamar del Segura','Teulada':'Teulada','Elx':'Elche','Alfas':"L’Alfàs del Pi",'Benissa':'Benissa','Benidorm':'Benidorm','Denia_Els Poblets':'Els Poblets / Dénia','Tabarca':'Tabarca'}
 TOWNS={'Alicante':[38.345,-0.483],'El Campello':[38.427,-0.397],'Sant Joan d’Alacant':[38.400,-0.436],'San Vicente del Raspeig':[38.397,-0.525],'Mutxamel':[38.415,-0.445],'Elche':[38.267,-0.698],'Santa Pola':[38.192,-0.556],'Guardamar del Segura':[38.09,-0.655],'Torrevieja':[37.978,-0.682],'Orihuela':[38.085,-0.946],'Pilar de la Horadada':[37.864,-0.792],'Benidorm':[38.54,-0.13],'Villajoyosa':[38.508,-0.232],'Altea':[38.598,-0.052],'Calpe':[38.645,0.043],'Benissa':[38.714,0.052],'Teulada':[38.729,0.103],'Jávea':[38.789,0.164],'Dénia':[38.84,0.105],'Els Poblets':[38.854,-0.010],"L’Alfàs del Pi":[38.579,-0.104],'Ibi':[38.626,-0.571],'Alcoy':[38.699,-0.474],'Elda':[38.477,-0.791],'Petrer':[38.486,-0.773],'Villena':[38.638,-0.865],'Sax':[38.538,-0.817],'Busot':[38.481,-0.419],'Pedreguer':[38.794,0.034],"Vall d’Ebo":[38.805,-0.158],'Benijófar':[38.079,-0.738],'Catral':[38.161,-0.802],'Guadalest':[38.677,-0.198],'Pinoso':[38.402,-1.041],'Tabarca':[38.166,-0.476]}
@@ -48,23 +46,6 @@ def get(url):
         except OSError:
             if attempt==2:raise
             time.sleep(5)
-
-
-class TourismCards(HTMLParser):
-    def __init__(self):
-        super().__init__(convert_charrefs=True); self.cards=[]; self.card=None; self.field=None
-    def handle_starttag(self,tag,attrs):
-        klass=(dict(attrs).get('class') or '').split()
-        if tag=='article' and 'event-button' in klass: self.card={}
-        if self.card is not None and tag=='div':
-            self.field=next((x for x in ('subtitle','title','type','dates') if x in klass),None)
-    def handle_data(self,data):
-        if self.card is not None and self.field: self.card[self.field]=self.card.get(self.field,'')+data
-    def handle_endtag(self,tag):
-        if tag=='div': self.field=None
-        if tag=='article' and self.card is not None:
-            if all(x in self.card for x in ('subtitle','title','dates')): self.cards.append(self.card)
-            self.card=None
 
 
 def utm(x,y):
@@ -101,28 +82,34 @@ def split_names(value):
 def record_id(kind,*parts):return kind+'-'+hashlib.sha256('|'.join(map(str,parts)).encode()).hexdigest()[:14]
 
 
+# Sites that reserve their rights, ask for written permission, or whose terms could not be read.
+NEEDS_PERMISSION=('museodelmarsantapola.com','denia.net','torrevieja.es','elcampello.es','elcampelloturismo.com','santjoandalacant.es','alicante.es','costablanca.org','comunitatvalenciana.com','mutxamel.org')
+
+
+def needs_permission(url):
+    host=urllib.parse.urlsplit(url).hostname or ''
+    return any(host==h or host.endswith('.'+h) for h in NEEDS_PERMISSION)
+
+
+def check_sources(records):
+    bad=sorted({r['url'] for r in records if needs_permission(r['url'])})
+    if bad:raise RuntimeError('Records from sites that need permission: '+', '.join(bad[:5]))
+
+
 def main():
     today=dt.datetime.now(ZoneInfo('Europe/Madrid')).date().isoformat()
     if len(sys.argv)>1 and sys.argv[1]=='--snapshot':
-        base=Path(sys.argv[2]); data=json.loads((base/'snapshot.json').read_text()); today=data['as_of']; tourism=(ROOT/'tourism.html').read_bytes(); beaches=(base/'raw/beachdata').read_bytes()
+        base=Path(sys.argv[2]); data=json.loads((base/'snapshot.json').read_text()); today=data['as_of']; beaches=(base/'raw/beachdata').read_bytes()
     else:
         raw,status=c.read_sources(ROOT/'raw',False)
         if not all(s['status']=='ok' for s in status.values()):raise RuntimeError('Refresh failed; keep last deployed snapshot: '+str(status))
-        data=c.collect(raw,today); data['source_status']=status; tourism=get(TOURISM); beaches=get(BEACHES)
+        data=c.collect(raw,today); data['source_status']=status; beaches=get(BEACHES)
     records=[]
     for r in data['events']:
         if r['classification']!='candidate':continue
         town=town_name(r['municipality']) if r.get('municipality') else inferred_town(r.get('location'))
         cat,setting=category(r['title'],r.get('location'))
         records.append(dict(id=record_id('event',c.norm(r['title']),r['start'],r['end']),kind='event',title=r['title'],town=town or '',venue=r.get('location') or '',start=r['start'],end=r['end'],time=r.get('time'),price=r.get('price_text'),language=r.get('language'),category=cat,setting=setting,coord=TOWNS.get(town),precision='town' if town in TOWNS else 'unknown',source=r['sources'][0]['source'],url=r['sources'][0]['url']))
-    parser=TourismCards();parser.feed(tourism.decode('utf-8')); 
-    if not parser.cards:raise RuntimeError('Tourism calendar format changed; keeping last snapshot')
-    for r in parser.cards:
-        dates=re.findall(r'\d{2}/\d{2}/\d{4}',r['dates']);start=c.date_es(dates[0]) if dates else None;end=c.date_es(dates[-1]) if dates else None
-        if not start or not end or end<today:continue
-        title=r['title'].strip();town=town_name(r['subtitle']);cat,setting=category(title,'',r.get('type',''))
-        if any(c.norm(e['title'])==c.norm(title) and e['start']==start for e in records):continue
-        records.append(dict(id=record_id('event',c.norm(title),start,end),kind='event',title=title,town=town,venue='',start=start,end=end,time=None,price=None,language=None,category=cat,setting=setting,coord=TOWNS.get(town),precision='town',source='tourism',url=TOURISM))
     for r in data['heritage']:
         coord=utm(r['easting'],r['northing']);town=town_name(r['municipality']);cat=c.norm(r['category'])
         if not coord or not r['title'] or cat in ('individual mueble','fondo de museo primera','archivo'):continue
@@ -145,6 +132,7 @@ def main():
     output={'updated':today,'counts':counts,'towns':TOWNS,'records':records}
     from weekend import enhance
     output=enhance(output)
+    check_sources(output['records'])
     dest=SITE/'data.json'; temp=dest.with_suffix('.tmp');temp.write_text(json.dumps(output,ensure_ascii=False,separators=(',',':')),encoding='utf-8');temp.replace(dest)
     print(counts)
 

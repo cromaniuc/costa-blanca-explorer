@@ -16,7 +16,6 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 SOURCES = {
     'ivc': 'https://dadesobertes.gva.es/dataset/25cc4d21-e1dd-4d05-b057-dbcc44d4338c/resource/15084e00-c416-4b4d-b229-7a06f4bf07b0/download/lista-de-actividades-culturales-programadas-por-el-ivc.json',
-    'alicante': 'https://www.alicante.es/agenda.xml',
     'agenda_rss': 'https://www.agendacultural.org/es/rss/eventos.rss',
     'heritage_0': 'https://dadesobertes.gva.es/dataset/da443c69-9c66-4e25-bdd7-8fdb8fe7cda9/resource/0619adb1-e458-4b2a-ae6a-6bad5f00b6c9/download/bienes_inmuebles_relevancia_local.csv',
     'heritage_1': 'https://dadesobertes.gva.es/dataset/da443c69-9c66-4e25-bdd7-8fdb8fe7cda9/resource/2271efdd-d0cc-4126-a9a0-dd11d56acbde/download/bienes_inmuebles_interes_cultural.csv',
@@ -24,7 +23,7 @@ SOURCES = {
 for layer in (50, 51, 52):
     SOURCES[f'traildata{layer}'] = f'https://carto.icv.gva.es/arcgis/rest/services/tm_medio_ambiente/forestal/MapServer/{layer}/query?' + urllib.parse.urlencode({'where':'1=1','outFields':'denominaci,tipo,nombre,municipio,provincia,longitud,tiempo_est,dificultad,hyperlink','returnGeometry':'false','f':'json'})
 
-ATTRIBUTION = {'ivc': 'Institut Valencià de Cultura / Generalitat Valenciana (CC BY)', 'alicante': 'Ayuntamiento de Alicante, RSS; factual fields only, reuse conditions to confirm', 'agenda_rss': 'Agenda Cultural de Alicante, RSS; factual fields only, reuse conditions to confirm', 'heritage_0': 'Generalitat Valenciana, Inventario General del Patrimonio Cultural (CC BY)', 'heritage_1': 'Generalitat Valenciana, Inventario General del Patrimonio Cultural (CC BY)', **{f'traildata{x}': 'Generalitat Valenciana / Institut Cartogràfic Valencià (CC BY)' for x in (50,51,52)}}
+ATTRIBUTION = {'ivc': 'Institut Valencià de Cultura / Generalitat Valenciana (CC BY)', 'agenda_rss': 'Agenda Cultural de Alicante, RSS; factual fields only, reuse conditions to confirm', 'heritage_0': 'Generalitat Valenciana, Inventario General del Patrimonio Cultural (CC BY)', 'heritage_1': 'Generalitat Valenciana, Inventario General del Patrimonio Cultural (CC BY)', **{f'traildata{x}': 'Generalitat Valenciana / Institut Cartogràfic Valencià (CC BY)' for x in (50,51,52)}}
 
 
 def norm(value):
@@ -41,6 +40,27 @@ def date_es(value):
         return dt.datetime.strptime(value.strip(), '%d/%m/%Y').date().isoformat()
     except (AttributeError, ValueError):
         return None
+
+
+def times(text):
+    """'11:00h - 13:00h y 17:00h' -> '11:00–13:00 / 17:00'."""
+    out = []
+    for m in re.finditer(r'(\d{1,2})[:.](\d{2})\s*h?(?:oras)?\.?(?:\s*(?:-|–|a)\s*(?:las\s*)?(\d{1,2})[:.](\d{2}))?', text or ''):
+        h, mi, h2, mi2 = m.groups()
+        if int(h) > 23 or int(mi) > 59:
+            continue
+        slot = f'{int(h):02d}:{mi}'
+        if h2 and int(h2) <= 24 and int(mi2) <= 59:
+            slot += f'–{int(h2) % 24:02d}:{mi2}'
+        if slot not in out:
+            out.append(slot)
+    return ' / '.join(out) or None
+
+
+def single_time(record):
+    """Several times over several days cannot be matched to a day, so none is shown."""
+    when = times(record.get('time'))
+    return None if when and ' / ' in when and record['start'] != record['end'] and not record.get('days') else when
 
 
 def tag(title, location):
@@ -71,7 +91,7 @@ def read_sources(cache, offline):
                     payload = response.read(25_000_001)
                 if len(payload) > 25_000_000:
                     raise ValueError('Response exceeds size limit')
-            if key in ('alicante','agenda_rss'):
+            if key == 'agenda_rss':
                 ET.fromstring(payload)
             elif key.startswith('heritage'):
                 if not payload.decode('utf-8-sig').startswith('igpcv;'):
@@ -91,7 +111,7 @@ def read_sources(cache, offline):
 
 def collect(data, as_of):
     events, heritage, trails, coverage = [], {}, {}, {}
-    for key in ('ivc','alicante','agenda_rss'):
+    for key in ('ivc','agenda_rss'):
         if key not in data:
             continue
         records = []
@@ -121,7 +141,7 @@ def collect(data, as_of):
                 time = plain(time_match.group(1)) if time_match else None
                 if time and time.startswith('Lugar de realización'):
                     time = None
-                parsed.append({'title':title,'start':dates[0] if dates else None,'end':dates[-1] if dates else None,'location':location,'municipality':'Alicante' if key=='alicante' else None,'time':time,'price_text':None,'language':None,'classification':tag(title,location),'sources':[source_link(key,item.findtext('link'))]})
+                parsed.append({'title':title,'start':dates[0] if dates else None,'end':dates[-1] if dates else None,'location':location,'municipality':None,'time':time,'price_text':None,'language':None,'classification':tag(title,location),'sources':[source_link(key,item.findtext('link'))]})
         active = [r for r in parsed if r['start'] and r['end'] and r['end'] >= as_of and r['classification'] != 'cancelled']
         coverage[key] = {'downloaded':len(records),'regional':len(parsed),'active':len(active)}
         events.extend(active)
