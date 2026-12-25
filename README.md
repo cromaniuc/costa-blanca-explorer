@@ -1,2 +1,24 @@
-# costa-blanca-explorer
-Discover events, trails and cultural places across Alicante and the Costa Blanca using public data.
+# Costa Blanca Explorer
+
+A bilingual, independent, non-commercial public-data explorer for Alicante province: dated event links, walking routes, catalogued beach names and registered cultural heritage. [Open the site](https://cromaniuc.github.io/costa-blanca-explorer/).
+
+## Run locally
+
+`python -m http.server 8000 --directory site` (development layout) or `python -m http.server 8000` (flat published repository). Visit http://localhost:8000. No user account, proprietary map API, or API key is required. Saved items are browser-local. The optional weather forecast uses Open-Meteo's free non-commercial API, with attribution. The optional map uses Leaflet and OpenStreetMap tiles; Google Maps search links are provided for individual listings. No visitor location is requested or stored.
+
+## Refresh
+
+`python refresh.py` fetches official sources sequentially, validates basic structures, deduplicates factual records, converts registered heritage coordinates from UTM 30N, and atomically replaces `data.json`. A failed refresh exits nonzero and the deployment workflow must not replace the live data. GitHub Actions deploys the checked-in snapshot on code pushes and attempts a fresh build daily and on manual workflow dispatch. Schedule delays or upstream format changes are possible; check the displayed last updated date. The snapshot can still be browsed if weather or maps are unavailable.
+
+## Attribution / data quality
+
+- Generalitat Valenciana / Institut Valencià de Cultura: [cultural agenda](https://dadesobertes.gva.es/es/dataset/cul-agc-ivc), CC BY.
+- Ayuntamiento de Alicante [municipal agenda](https://www.alicante.es/es/agenda), [Agenda Cultural Alicante](https://www.agendacultural.org/es), [Costa Blanca Tourism](https://www.costablanca.org/es/inspire/events-agenda): factual event titles, dates, locations and original source links only. Full descriptions, posters, ticketing information and images are not republished. Website content remains with the respective rights holders; consult source conditions and obtain any needed permission before commercial reuse or broader republication.
+- Generalitat Valenciana: [Cultural Heritage Registry](https://dadesobertes.gva.es/dataset/hac-bie-inmuebles), CC BY. Registry entries are not verified visitor attractions; private, closed and archaeological sites may be present. Coordinates are normalized and approximate or malformed locations are excluded.
+- Generalitat Valenciana / Institut Cartogràfic Valencià: [official walking routes](https://dadesobertes.gva.es/dataset/red-de-senderos-de-la-comunitat-valenciana), CC BY. Some routes are stages or extend into another province. Difficulty and length are as reported. Route condition, access, weather and safety must be checked independently.
+- Generalitat Valenciana: [PATIVEL beaches catalogue](https://datos.gob.es/es/catalogo/a10002983-pativel-catalogo-de-playas-de-la-comunitat-valenciana), CC BY. Beach names are extracted from classified coastline sections and known Alicante coastal municipality labels, not an independently verified beach inventory. Some labels are grouped or historical. No claim is made about lifeguards or bathing safety.
+- Weather: [Open-Meteo](https://open-meteo.com/), CC BY 4.0 data. Public API free for non-commercial usage within published limits, queried only on request for a selected town.
+- Basemap: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Leaflet 1.9.4 BSD-2-Clause, see leaflet-license.txt.
+- Hero photograph: chisloup, [Calpe vu depuis le penon de ifach](https://commons.wikimedia.org/wiki/File:Calpe_vu_depuis_le_penon_de_ifach_-_panoramio.jpg), CC BY 3.0, Wikimedia Commons; displayed as a crop.
+
+Event taxonomy, approximate town coordinates, duration windows and setting are heuristic. Listings spanning several dates are not necessarily open each day. Event prices and age suitability are not generally available; missing price is unknown, never free. The planner uses straight-line distance (not road routes or travel time) and a preference for likely indoor records during rain. It is not a ticket recommendation, weather safety system or verified itinerary. Every listing links to its source; map searches are convenience links and may require correcting the destination. Event coverage is uneven and strongest in Alicante city. More municipal data sources and verified price/age/opening-hour information are planned. No analytics, account tracking or payments are implemented. External links, weather and the optional map are third-party services.
