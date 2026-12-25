@@ -126,6 +126,8 @@ def main():
     counts={kind:sum(r['kind']==kind for r in records) for kind in ('event','heritage','trail','beach')}
     if counts['heritage']<800 or counts['trail']<80 or counts['beach']<50:raise RuntimeError('Unexpected incomplete snapshot: '+str(counts))
     output={'updated':today,'counts':counts,'towns':TOWNS,'records':records}
+    from weekend import enhance
+    output=enhance(output)
     dest=SITE/'data.json'; temp=dest.with_suffix('.tmp');temp.write_text(json.dumps(output,ensure_ascii=False,separators=(',',':')),encoding='utf-8');temp.replace(dest)
     print(counts)
 

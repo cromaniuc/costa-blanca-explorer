@@ -5,3 +5,8 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media(min-width:1001px){.hero{min-height:320px}.herocopy{padding:34px 42px}.hero h1{font-size:clamp(43px,4.2vw,59px);letter-spacing:-2.3px;margin-bottom:15px}.lede{margin-bottom:20px}.last{margin-top:16px}.quick{margin-bottom:30px}.sectionhead{margin-bottom:15px}}
 @media(max-width:640px){.heroimage{min-height:145px}.herocopy{padding:20px}.hero h1{font-size:38px}.lede{margin-bottom:14px}.last{margin-top:12px}.quick button{padding:10px 9px}}
+
+@media(min-width:1051px){.filters{grid-template-columns:2fr repeat(4,minmax(120px,1fr))}}
+.badge.market,.badge.food{background:#ffeadb;color:#8b451f}.badge.workshop,.badge.experience{background:#e8e4fc;color:#4e3b91}.badge.visit,.badge.sports{background:#ddf0e2;color:#245e3d}
+@media(min-width:1051px){.hero .herocopy{padding:27px 38px}.hero h1{font-size:clamp(36px,4vw,54px);max-width:570px}.hero .lede{margin-top:13px}.hero .heroactions{margin-top:18px}}
+#categoryTabs{flex-wrap:wrap;overflow:visible}
