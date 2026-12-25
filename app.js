@@ -58,7 +58,7 @@ function title(r) {
   }
   return s;
 }
-const venue = r => { const v = String(r.venue || '').replace(/\s*\([^)]*\)\s*$/, '').split(/\. |, (?=C\/|Calle|Carrer|Av)/)[0].replace(/\s+/g, ' ').trim(); return norm(v) === norm(r.town) ? '' : v; };
+const venue = r => { const v = String(r.venue || '').replace(/\s*\([^)]*\)\s*$/, '').split(/\. |, (?=C\/|Calle|Carrer|Av)/)[0].replace(/\s+/g, ' ').trim(); return norm(v) === norm(r.town) || /varias localizaciones|consulta la direcci/i.test(v) ? '' : v; };
 function km(a, b) { if (!a || !b) return null; const q = d => d * Math.PI / 180, x = Math.sin(q(a[0] - b[0]) / 2) ** 2 + Math.cos(q(a[0])) * Math.cos(q(b[0])) * Math.sin(q(a[1] - b[1]) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); }
 const kind = r => r.kind === 'event' ? r.category : r.kind, kindName = r => T.one[kind(r)] || T[kind(r)] || T.other;
 function when(r) { if (r.days) return r.days.filter(d => d >= today).slice(0, 5).map(short).join(', '); return r.start === r.end ? long(r.start) : r.start <= today ? `${T.until} ${short(r.end)}` : `${short(r.start)} – ${short(r.end)}`; }
@@ -97,7 +97,7 @@ function toggle(r) { saved.has(r.id) ? saved.delete(r.id) : saved.add(r.id); try
 function row(r, dated) {
   const ev = r.kind === 'event', side = el('div', {className: 'side'}), s = slots(r), t = (s[0] || '').split('–');
   if (dated && s.length) { side.append(t[0]); if (s.length > 1) side.append(el('small', {textContent: '+' + (s.length - 1)})); else if (t[1]) side.append(el('small', {textContent: '– ' + t[1]})); }
-  else if (ev && !dated) side.append(el('small', {textContent: when(r).replace(/^\p{L}+,? (?=\d)/u, '')}));
+  else if (ev && !dated) { const past = !r.days && r.start !== r.end && r.start <= today; side.append(past ? el('small', {textContent: T.until}) : '', el('small', {textContent: past ? short(r.end) : r.start === r.end ? short(r.start) : when(r)})); }
   else if (r.kind === 'trail') side.append(num(Math.round(r.length / 100) / 10) + ' km');
   if (r.free) side.append(el('small', {className: 'free', textContent: T.free}));
   if (mode === 'plan') { const d = Math.round(km(data.towns[$('origin').value], r.coord)); side.replaceChildren(d ? d + ' km' : tr('In town', 'Aquí'), dated && s.length ? el('small', {textContent: t[0]}) : ''); }
@@ -191,7 +191,7 @@ const load = () => lib ||= new Promise((ok, no) => { document.head.prepend(el('l
 async function draw() {
   if (!wide.matches && !$('pane').classList.contains('show')) return;
   try { await load(); } catch { lib = null; return; }
-  if (!map) { map = L.map('map', {scrollWheelZoom: wide.matches, zoomControl: false, preferCanvas: true, zoomSnap: .5}).setView([38.45, -.4], 9); L.control.zoom({position: 'topright'}).addTo(map); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map); layer = L.layerGroup().addTo(map); }
+  if (!map) { map = L.map('map', {scrollWheelZoom: wide.matches, zoomControl: false, preferCanvas: true, zoomSnap: 1}).setView([38.45, -.4], 9); L.control.zoom({position: 'topright'}).addTo(map); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map); layer = L.layerGroup().addTo(map); }
   map.invalidateSize(); layer.clearLayers(); pins.clear(); const at = new Map();
   for (const r of rows) if (r.coord) { const k = r.coord.join(); at.has(k) ? at.get(k).push(r) : at.set(k, [r]); }
   const many = at.size > 60;
