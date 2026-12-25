@@ -1,34 +1,264 @@
 'use strict';
-const ES=document.documentElement.lang==='es', NL=ES?'es-ES':'en-GB';
-const dict={events:['What’s on','Agenda'],explore:['Explore','Explorar'],plan:['Plan my day','Planifica tu día'],saved:['Saved','Guardados'],sources:['Sources','Fuentes'],area:['ALICANTE · COSTA BLANCA','ALICANTE · COSTA BLANCA'],headline:['Find your next day out.','Encuentra tu próximo plan.'],lede:['From local festivals and family plans to quiet coves and mountain trails. Discover what’s happening across the province.','Desde fiestas locales y planes familiares hasta calas tranquilas y senderos de montaña. Descubre qué hacer en toda la provincia.'],find:['Find events','Ver eventos'],eventcount:['Current events','Eventos actuales'],beachcount:['Beach names','Playas catalogadas'],trailcount:['Walking routes','Senderos'],heritagecount:['Heritage records','Bienes patrimoniales'],departure:['Starting town','Municipio de salida'],date:['Date','Fecha'],radius:['Distance (straight line)','Distancia (línea recta)'],interest:['Interests','Intereses'],all:['All','Todo'],family:['Family','Familia'],culture:['Culture','Cultura'],outdoor:['Outdoors','Al aire libre'],beaches:['Beaches','Playas'],suggest:['Find plans','Buscar planes'],plannote:['Suggestions use town centres or registered coordinates. Distances are not driving times; check opening hours, suitability and price on the original site.','Las sugerencias usan centros urbanos o coordenadas registradas. Las distancias no son tiempos de conducción; comprueba horarios, idoneidad y precio en la fuente original.'],reset:['Clear filters','Limpiar filtros'],mapnote:['Markers use town centres for approximate locations; registered heritage points may be more precise. Use the original source for exact access.','Los marcadores usan centros urbanos en ubicaciones aproximadas; los bienes registrados pueden ser más precisos. Consulta la fuente original antes de acudir.'],more:['Load more','Ver más'],sourcehead:['Know where the information comes from.','Conoce el origen de la información.'],sourcedesc:['Independent, non-commercial public-data explorer. We index factual names, dates, places and links; we do not reproduce event posters, full descriptions or ticket listings. Dates and public access should be checked with organizers.','Explorador independiente y no comercial de datos públicos. Indexamos nombres, fechas, lugares y enlaces; no reproducimos carteles, descripciones completas ni listados de entradas. Comprueba fechas y acceso público con los organizadores.'],independent:['Independent project','Proyecto independiente'],eventsdesc:['Discover current and upcoming listings from local agendas. Event names appear in their original language.','Descubre eventos actuales y próximos en las agendas locales. Los títulos se muestran en su idioma original.'],exploredesc:['Discover the coast, registered cultural sites and official walking routes. Access and opening hours may be unverified.','Descubre la costa, bienes culturales registrados y rutas oficiales. El acceso y los horarios pueden no estar verificados.'],plandesc:['Find places and events near your starting town, with a weather-aware suggestion.','Encuentra lugares y eventos cerca de tu municipio con sugerencias según el tiempo.'],saveddesc:['Your saved places and events stay in this browser.','Tus lugares y eventos guardados se conservan en este navegador.'],search:['Search activities, towns, venues…','Buscar actividades, municipios, lugares…'],towns:['All towns','Todos los municipios'],anysetting:['Any setting','Cualquier entorno'],indoor:['Likely indoors','Probablemente interior'],unknown:['Unspecified','Sin especificar'],recommended:['Recommended','Recomendados'],name:['Name A–Z','Nombre A–Z'],today:['Today','Hoy'],tomorrow:['Tomorrow','Mañana'],weekend:['This weekend','Este fin de semana'],next7:['Next 7 days','Próximos 7 días'],allDates:['All future dates','Todas las fechas'],allKinds:['All places','Todos los lugares'],trail:['Trails','Senderos'],beach:['Beaches','Playas'],heritage:['Heritage','Patrimonio'],festival:['Festivals','Fiestas'],music:['Music','Música'],theatre:['Theatre & shows','Teatro y espectáculos'],other:['Other','Otros'],event:['Event','Evento'],priceUnknown:['Price not listed','Precio no indicado'],exact:['Registered point','Punto registrado'],approx:['Approx. town location','Ubicación aproximada del municipio'],verify:['Check access and hours','Verifica acceso y horario'],map:['Map view','Ver mapa'],list:['Hide map','Ocultar mapa'],save:['Save','Guardar'],unsave:['Remove from saved','Quitar de guardados'],original:['Original source','Fuente original'],directions:['Find on map','Buscar en mapa'],noresults:['Nothing matches these filters','No hay resultados con estos filtros'],tryfilters:['Try a different date, town or category.','Prueba otra fecha, municipio o categoría.'],nosaved:['Nothing saved yet','Todavía no hay guardados'],savehint:['Use the star on any card to save it for later.','Usa la estrella en una tarjeta para guardarla.'],loading:['Loading weather forecast…','Cargando previsión meteorológica…'],weatherfail:['Weather forecast unavailable. Suggestions are based on your filters only.','Previsión no disponible. Las sugerencias se basan únicamente en los filtros.'],rain:['Rain possible — indoor candidates first','Posible lluvia — primero opciones de interior'],dry:['Weather forecast for your starting town','Previsión para tu municipio de salida'],km:['km straight-line','km en línea recta'],price:['Price','Precio'],unknownloc:['Location not specified','Lugar no indicado'],error:['Could not load the data. Try refreshing or browse the original sources below.','No se han podido cargar los datos. Recarga la página o consulta las fuentes originales.'],noticket:['Check schedule with organizer','Consulta el horario con el organizador'],stale:['Data may be out of date','Los datos pueden estar desactualizados'],updated:['Data updated','Datos actualizados']};
-Object.assign(dict,{weekendCount:['Plans this weekend','Planes este fin de semana'],discovery:['Recommended plans','Planes recomendados'],market:['Markets & fairs','Mercados y ferias'],festival:['Festivals & traditions','Fiestas y tradiciones'],family:['Family activities','Actividades familiares'],workshop:['Workshops & games','Talleres y juegos'],visit:['Guided visits','Visitas guiadas'],experience:['Experiences','Experiencias'],sports:['Sports & walks','Deportes y paseos'],food:['Food & drink','Gastronomía'],shows:['Theatre & concerts','Teatro y conciertos'],allAgenda:['Full agenda','Agenda completa'],free:['Free (confirmed)','Gratis (confirmado)'],anyPrice:['Any price','Cualquier precio'],book:['Booking required','Reserva necesaria'],programme:['Check individual dates with organizer','Consulta las fechas concretas con el organizador'],specificDays:['Selected dates','Fechas concretas'],sourceLinks:['Browse local calendars','Consulta agendas locales'],fallback:['No plans for these filters. Try the next seven days or browse the full agenda.','No hay planes para estos filtros. Prueba los próximos siete días o consulta la agenda completa.'],eventcount:['Recommended activities','Planes recomendados'],headline:['What to do this weekend?','¿Qué hacer este fin de semana?'],lede:['Find local fairs, family activities, guided visits, workshops and outdoor plans across Alicante and the Costa Blanca.','Encuentra ferias, actividades familiares, visitas guiadas, talleres y planes al aire libre en Alicante y la Costa Blanca.'],find:['Find weekend plans','Ver planes del fin de semana'],eventsdesc:['Start with our selection of outings; theatre and music are available separately. Check the organizer before traveling.','Empieza por nuestra selección de planes; el teatro y la música están en su propia categoría. Consulta al organizador antes de salir.'],sourcehead:['Local calendars and open data','Agendas locales y datos abiertos'],sourcedesc:['Selected activities use independently written labels, factual dates and links to organizers. Public calendars are not necessarily open-licensed. Walking routes, beaches and heritage use open data.','Los planes seleccionados utilizan etiquetas propias, fechas y enlaces a los organizadores. Las agendas públicas no siempre tienen licencia abierta. Los senderos, playas y patrimonio usan datos abiertos.']});
-const titleOf=r=>!ES&&r.title_en?r.title_en:r.title;
-const onDates=(r,from,to)=>r.end>=from&&r.start<=to&&(!r.days||r.days.some(d=>d>=from&&d<=to));
-const isShow=r=>['theatre','music'].includes(r.category)||/\b(musical|ballet|concierto|recital|orquesta|mago|kids stories|teatro|espectaculo)\b/.test(norm(r.title));
-const t=k=>dict[k]?.[ES?1:0]||k, $=id=>document.getElementById(id), norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
-function link(txt,url,cls){let a=el('a',cls,txt);try{const u=new URL(url,location.href);a.href=['https:','http:'].includes(u.protocol)?u.href:'#sources'}catch{a.href='#sources'}a.target='_blank';a.rel='noopener noreferrer';return a}
-function iso(date){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(date)}
-const today=iso(new Date());function shift(s,n){let d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
-function fmt(s){if(!s)return '';return new Intl.DateTimeFormat(NL,{day:'numeric',month:'short',year:new Date(s+'T12:00Z').getUTCFullYear()!==new Date(today+'T12:00Z').getUTCFullYear()?'numeric':undefined,timeZone:'UTC'}).format(new Date(s+'T12:00Z'))}
-function range(s,e){return s===e?fmt(s):`${fmt(s)} – ${fmt(e)}`}
-function distance(a,b){if(!a||!b)return null;let rad=d=>d*Math.PI/180;let dlat=rad(a[0]-b[0]),dlon=rad(a[1]-b[1]);let x=Math.sin(dlat/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dlon/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
-const srcNames={ivc:'IVC / GVA',alicante:'Ayuntamiento de Alicante',agenda_rss:'Agenda Cultural Alicante',tourism:'Costa Blanca Tourism',heritage:'Generalitat Valenciana',trails:'ICV / Generalitat Valenciana',beaches:'PATIVEL / Generalitat Valenciana'};
-let data=null,mode='events',kind='all',dateFilter='weekend',cat='discovery',limit=24,planActive=false,forecast=null,map=null,mapLayer=null,mapVisible=false,filtered=[],loadId=0;
-let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem('cb-saved-v1')||'[]'))}catch{}
-function save(id){if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem('cb-saved-v1',JSON.stringify([...saved]))}catch{};render()}
-function option(v,label){let o=el('option','',label);o.value=v;return o}
-function localize(){document.querySelectorAll('[data-i]').forEach(x=>{x.textContent=t(x.dataset.i)});$('search').placeholder=t('search');$('townFilter').replaceChildren(option('all',t('towns')));$('settingFilter').replaceChildren(...['all','indoor','outdoor','unknown'].map(k=>option(k,t(k==='all'?'anysetting':k))));$('sort').replaceChildren(...['recommended','name','date'].map(k=>option(k,t(k))));$('priceFilter').replaceChildren(option('all',t('anyPrice')),option('free',t('free')));$('mapToggle').textContent=t('map');if(ES){document.title='Costa Blanca Explorer | Qué hacer en Alicante y la Costa Blanca';document.querySelector('.lang').textContent='EN';document.querySelector('.lang').href='./';document.querySelector('.lang').lang='en'}}
-function setOptions(){const old=$('townFilter').value;const towns=[...new Set(data.records.filter(r=>r.town && (mode==='events'?r.kind==='event'&&r.end>=today:mode==='explore'?r.kind!=='event':true)).map(r=>r.town))].sort((a,b)=>a.localeCompare(b,NL));$('townFilter').replaceChildren(option('all',t('towns')),...towns.map(x=>option(x,x)));if(towns.includes(old))$('townFilter').value=old;$('origin').replaceChildren(...Object.keys(data.towns).sort((a,b)=>a.localeCompare(b,NL)).map(x=>option(x,x)));$('origin').value='Alicante';$('planDate').min=today;$('planDate').max=shift(today,6);$('planDate').value=today}
-function tabs(container,values,selected,cb){let x=$(container);x.replaceChildren();for(const key of values){let b=el('button','chip'+(key===selected?' active':''),t(key));b.type='button';b.setAttribute('aria-pressed',String(key===selected));b.addEventListener('click',()=>cb(key));x.append(b)}}
-function setMode(m,k='all',scroll=true){if(!data)return;mode=m;kind=k;cat=m==='events'?'discovery':'all';dateFilter=m==='events'?'weekend':'allDates';$('priceFilter').value='all';planActive=false;forecast=null;limit=24;$('search').value='';$('settingFilter').value='all';$('sort').value='recommended';$('townFilter').value='all';$('weather').hidden=true;setOptions();document.querySelectorAll('.navlink').forEach(n=>{n.classList.toggle('active',n.dataset.mode===mode);n.setAttribute('aria-current',n.dataset.mode===mode?'page':'false')});$('sectionTitle').textContent=t(mode);$('sectionDescription').textContent=t(mode+'desc');$('planner').hidden=mode!=='plan';$('priceFilter').hidden=mode!=='events';$('mapPanel').hidden=!mapVisible;try{history.replaceState(null,'','#'+mode)}catch{};render();if(scroll)$('discover').scrollIntoView({block:'start',behavior:'smooth'})}
-function weekendWindow(){let weekday=new Date(today+'T12:00:00Z').getUTCDay();let sat=weekday===0?today:shift(today,(6-weekday+7)%7);return [sat,weekday===0?today:shift(sat,1)]}
-function win(){if(dateFilter==='today')return [today,today];if(dateFilter==='tomorrow')return [shift(today,1),shift(today,1)];if(dateFilter==='next7')return [today,shift(today,6)];if(dateFilter==='weekend')return weekendWindow();return [today,'9999-12-31']}
-function matchesInterest(r,i){if(i==='all')return true;if(i==='culture')return ['culture','heritage','theatre','music'].includes(r.category);if(i==='outdoor')return r.setting==='outdoor';if(i==='family')return ['family','workshop','experience'].includes(r.category);return i===r.category}
-function pick(){let q=norm($('search').value),town=$('townFilter').value,setting=$('settingFilter').value,sort=$('sort').value,[from,to]=win(),origin=data.towns[$('origin').value],rkm=+($('radius').value||30),day=$('planDate').value||today,interest=$('interest').value||'all';let rows=data.records.filter(r=>{if(mode==='events'&&(r.kind!=='event'||!onDates(r,from,to)))return false;if(mode==='explore'&&(r.kind==='event'||kind!=='all'&&r.kind!==kind))return false;if(mode==='saved'&&!saved.has(r.id))return false;if(mode==='plan'){if(r.kind==='event'&&(!r.discovery||!onDates(r,day,day)))return false;if(r.kind==='heritage')return false;if(!matchesInterest(r,interest))return false;let d=distance(origin,r.coord);if(d===null||d>rkm)return false}if(mode==='events'&&cat==='discovery'&&!r.discovery)return false;if(mode==='events'&&cat==='shows'&&(!isShow(r)||r.discovery))return false;if(!['all','allAgenda','discovery','shows'].includes(cat)&&(r.category!==cat||mode==='events'&&!r.discovery))return false;if(mode==='events'&&$('priceFilter').value==='free'&&r.free!==true)return false;if(town!=='all'&&r.town!==town)return false;if(setting!=='all'&&r.setting!==setting)return false;if(q&&!norm([r.title,r.title_en,r.town,r.venue,r.code,r.municipalities,r.heritage_type,t(r.category)].join(' ')).includes(q))return false;return true});const eventRank=r=>r.kind==='event'?(r.start>=today?0:1):2;const dateRank=r=>r.kind==='event'?(r.start>=today?r.start:r.end):'9999';if(sort==='name')rows.sort((a,b)=>a.title.localeCompare(b.title,NL));else if(sort==='date')rows.sort((a,b)=>dateRank(a).localeCompare(dateRank(b)));else if(mode==='plan'){let rainy=forecast?.rain>=45||forecast?.precip>2;const score=r=>(rainy?(r.setting==='indoor'?-60:r.setting==='outdoor'?50:0):0)+(r.kind==='event'?-12:r.kind==='beach'||r.kind==='trail'?-5:0)+(distance(origin,r.coord)||0);rows.sort((a,b)=>score(a)-score(b)||a.title.localeCompare(b.title,NL))}else if(mode==='explore'){let ranks={beach:0,trail:1,heritage:2};rows.sort((a,b)=>ranks[a.kind]-ranks[b.kind]||a.title.localeCompare(b.title,NL))}else {const rank=r=>r.featured?0:r.discovery&&!r.program?1:r.discovery?2:3;const highlight=r=>/drone|virtual reality|ice skating|archaeology tour|lego|cosplay/i.test(r.title_en||'')?0:1;rows.sort((a,b)=>rank(a)-rank(b)||highlight(a)-highlight(b)||dateRank(a).localeCompare(dateRank(b))||titleOf(a).localeCompare(titleOf(b),NL));if(mode==='events'&&cat==='discovery'){let sorted=[];for(let i=0;i<4;i++){let group=rows.filter(r=>rank(r)===i),towns=new Map();for(let r of group){if(!towns.has(r.town))towns.set(r.town,[]);towns.get(r.town).push(r)}while(towns.size){for(let [town,items] of towns){sorted.push(items.shift());if(!items.length)towns.delete(town)}}}rows=sorted}}return rows}
-function mapURL(r){return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.precision==='registered'&&r.coord?r.coord.join(','):[r.title,r.town,'Alicante, Spain'].filter(Boolean).join(', '))}`}
-function createCard(r){let card=el('article','card'),top=el('div','cardtop');let type=el('span','badge '+r.category,t(r.category));top.append(type);let star=el('button','bookmark'+(saved.has(r.id)?' selected':''),saved.has(r.id)?'★':'☆');star.type='button';star.title=t(saved.has(r.id)?'unsave':'save');star.setAttribute('aria-label',`${star.title}: ${r.title}`);star.setAttribute('aria-pressed',String(saved.has(r.id)));star.addEventListener('click',()=>{let sy=window.scrollY;save(r.id);window.scrollTo(0,sy)});top.append(star);card.append(top,el('h3','',titleOf(r)),el('span','place',r.town||t('unknownloc')));if(r.kind==='event'){card.append(el('p','details',(r.days?r.days.filter(d=>mode==='events'?d>=win()[0]&&d<=win()[1]:mode==='plan'?d===$('planDate').value:d>=today).slice(0,5).map(fmt).join(', ')||range(r.start,r.end):range(r.start,r.end))+(r.time?' · '+r.time:'')));if(r.venue&&r.venue!==r.town)card.append(el('p','details',r.venue));if(r.note)card.append(el('p','details',ES?(r.note_es||r.note):r.note))}else if(r.kind==='trail'){card.append(el('p','details',`${r.code} · ${(r.length/1000).toLocaleString(NL,{maximumFractionDigits:1})} km · ${r.duration||''}`),el('p','details',r.municipalities||''))}else if(r.kind==='heritage')card.append(el('p','details',r.heritage_type||t('heritage')));let meta=el('div','meta');if(r.kind==='event'){meta.append(el('span','',r.free?t('free'):r.price?t('price')+': '+r.price:t('priceUnknown')));if(r.setting!=='unknown')meta.append(el('span','',t(r.setting)));if(r.featured&&r.checked)meta.append(el('span','',ES?'Consultado '+fmt(r.checked):'Source checked '+fmt(r.checked)));if(r.booking)meta.append(el('span','',t('book')));if(r.program)meta.append(el('span','',t('programme')));if(r.days)meta.append(el('span','',t('specificDays')));if(r.language)meta.append(el('span','',r.language))}else if(r.kind==='heritage')meta.append(el('span','',t('verify')));else if(r.kind==='trail'){meta.append(el('span','',r.difficulty||t('unknown')),el('span','',t('verify')))}else meta.append(el('span','',t('verify')));if(mode==='plan'&&r.coord){let d=distance(data.towns[$('origin').value],r.coord);if(d!==null)meta.append(el('span','',`${Math.round(d)} ${t('km')}`))}card.append(meta);let foot=el('div','footrow');let sp=el('div','source',srcNames[r.source]||r.source);let actions=el('div');actions.append(link(t('original')+' ↗',r.url),document.createTextNode(' · '),link(t('directions')+' ↗',mapURL(r)));foot.append(sp,actions);card.append(foot);return card}
-function render(){if(!data)return;tabs('dateTabs',mode==='events'?['weekend','today','tomorrow','next7','allDates']:[],dateFilter,k=>{dateFilter=k;limit=24;render()});tabs('categoryTabs',mode==='events'?['discovery','market','festival','family','workshop','visit','experience','sports','food','shows','allAgenda']:mode==='explore'?['allKinds','beach','trail','heritage']:[],mode==='events'?cat:kind==='all'?'allKinds':kind,k=>{if(mode==='events')cat=k;else kind=k==='allKinds'?'all':k;limit=24;render()});filtered=pick();$('resultCount').textContent=ES?`${filtered.length.toLocaleString(NL)} resultados · ${Math.min(limit,filtered.length)} visibles`:`${filtered.length.toLocaleString(NL)} results · ${Math.min(limit,filtered.length)} shown`;if(mode==='events'){const [a,b]=win();$('resultCount').textContent+=(b==='9999-12-31'?'':' · '+range(a,b))}$('cards').replaceChildren();if(!filtered.length){let box=el('div','empty');box.append(el('h3','',t(mode==='saved'?'nosaved':'noresults')),el('p','',t(mode==='saved'?'savehint':mode==='events'?'fallback':'tryfilters')));$('cards').append(box)}else{let frag=document.createDocumentFragment();filtered.slice(0,limit).forEach(r=>frag.append(createCard(r)));$('cards').append(frag)}$('more').hidden=filtered.length<=limit;if(mapVisible)drawMap()}
-function drawMap(){if(!window.L){$('map').textContent=t('error');return}if(!map){map=L.map('map',{scrollWheelZoom:false}).setView([38.49,-0.43],9);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map);mapLayer=L.layerGroup().addTo(map)}mapLayer.clearLayers();let groups=new Map();for(let r of filtered){if(!r.coord)continue;let key=r.coord.join(',');if(!groups.has(key))groups.set(key,{coord:r.coord,rows:[]});groups.get(key).rows.push(r)}let bounds=[];for(let g of groups.values()){bounds.push(g.coord);let circle=L.circleMarker(g.coord,{radius:g.rows.length>1?Math.min(16,6+Math.log2(g.rows.length)*2):5,color:'#ffffff',weight:1,fillColor:'#086d73',fillOpacity:.84}).addTo(mapLayer);let popup=el('div');popup.append(el('h3','',g.rows.length>1?`${g.rows[0].town} · ${g.rows.length}`:g.rows[0].title));for(let r of g.rows.slice(0,5)){let p=el('p');p.append(link(r.title,mapURL(r)));popup.append(p)}if(g.rows.length>5)popup.append(el('small','',`+${g.rows.length-5}`));circle.bindPopup(popup)}setTimeout(()=>{map.invalidateSize();if(bounds.length)map.fitBounds(bounds,{padding:[22,22],maxZoom:14});else map.setView([38.49,-0.43],9)},60)}
-const weatherCache=new Map();async function getWeather(){let stamp=++loadId,origin=$('origin').value,day=$('planDate').value,coord=data.towns[origin];$('weather').hidden=false;$('weather').textContent=t('loading');forecast=null;render();try{let key=coord.join(',');let d=weatherCache.get(key);if(!d){const p=new URLSearchParams({latitude:coord[0],longitude:coord[1],daily:'temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,weather_code',timezone:'Europe/Madrid',forecast_days:'7'});let resp=await fetch('https://api.open-meteo.com/v1/forecast?'+p,{signal:AbortSignal.timeout(12000)});if(!resp.ok)throw Error('Weather');d=(await resp.json()).daily;weatherCache.set(key,d)}if(stamp!==loadId||mode!=='plan')return;let i=d.time.indexOf(day);if(i<0)throw Error('Date');forecast={rain:d.precipitation_probability_max[i],precip:d.precipitation_sum[i]};$('weather').replaceChildren(el('strong','',`${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°`),el('span','',`${origin} · ${fmt(day)} · ${ES?'Prob. lluvia':'Rain chance'} ${forecast.rain??'—'}%`),el('span','',t(forecast.rain>=45||forecast.precip>2?'rain':'dry')),link('Open-Meteo ↗','https://open-meteo.com/'));render()}catch{if(stamp===loadId&&mode==='plan'){$('weather').textContent=t('weatherfail');forecast=null;render()}}}
-localize();document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.mode,b.dataset.kind||'all');if(b.dataset.cat){cat=b.dataset.cat;render()}}));for(let id of ['search','townFilter','settingFilter','sort','priceFilter'])$(id).addEventListener(id==='search'?'input':'change',()=>{limit=24;render()});for(let id of ['origin','radius','interest','planDate'])$(id).addEventListener('change',()=>{forecast=null;$('weather').hidden=true;limit=24;render()});$('makePlan').addEventListener('click',()=>{planActive=true;limit=24;getWeather()});$('reset').addEventListener('click',()=>setMode(mode,'all',false));$('more').addEventListener('click',()=>{limit+=24;render()});$('mapToggle').addEventListener('click',()=>{mapVisible=!mapVisible;$('mapPanel').hidden=!mapVisible;$('mapToggle').textContent=t(mapVisible?'list':'map');if(mapVisible)drawMap()});fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(j=>{data=j;const [wa,wb]=weekendWindow();let w=j.records.filter(r=>r.kind==='event'&&r.discovery&&onDates(r,wa,wb));for(let [id,v] of [['eventNum',w.length],['beachNum',w.filter(r=>r.category==='family').length],['trailNum',w.filter(r=>r.category==='experience').length],['heritageNum',w.filter(r=>r.category==='market').length]])$(id).textContent=v.toLocaleString(NL);let stale=j.updated<shift(today,-3);$('freshness').textContent=`${t('updated')} ${fmt(j.updated)}${stale?' · '+t('stale'):''}`;$('sourceUpdate').textContent=`${t('updated')} ${fmt(j.updated)}. ${ES?'Fechas, distancias y clasificaciones son orientativas.':'Dates, distances and classifications are indicative.'}`;setMode(['events','explore','plan','saved'].includes(location.hash.slice(1))?location.hash.slice(1):'events','all',false)}).catch(()=>{$('freshness').textContent=t('error');$('cards').replaceChildren(el('div','empty',t('error')));$('resultCount').textContent='—'});
+const ES = document.documentElement.lang === 'es', NL = ES ? 'es-ES' : 'en-GB';
+const tr = (en, es) => ES ? es : en;
+const T = {
+  events: tr('What’s on', 'Agenda'), explore: tr('Explore', 'Explorar'), plan: tr('Plan my day', 'Planifica tu día'), saved: tr('Saved', 'Guardados'),
+  exploredesc: tr('Beaches, official walking routes and registered heritage. Check access and opening hours before you go.', 'Playas, senderos oficiales y patrimonio registrado. Comprueba el acceso y los horarios antes de ir.'),
+  plandesc: tr('Pick a starting town and a day to see what is nearby.', 'Elige un municipio y un día para ver qué hay cerca.'),
+  saveddesc: tr('Kept in this browser only.', 'Solo se guardan en este navegador.'),
+  weekend: tr('This weekend', 'Este fin de semana'), today: tr('Today', 'Hoy'), tomorrow: tr('Tomorrow', 'Mañana'), next7: tr('Next 7 days', 'Próximos 7 días'), allDates: tr('All dates', 'Todas las fechas'),
+  h_weekend: tr('What to do this weekend', 'Qué hacer este fin de semana'), h_today: tr('What to do today', 'Qué hacer hoy'), h_tomorrow: tr('What to do tomorrow', 'Qué hacer mañana'), h_next7: tr('What to do this week', 'Qué hacer esta semana'), h_allDates: tr('What’s coming up', 'Próximos planes'),
+  discovery: tr('Our picks', 'Recomendados'), market: tr('Markets and fairs', 'Mercados y ferias'), festival: tr('Festivals and traditions', 'Fiestas y tradiciones'), family: tr('Family', 'En familia'), workshop: tr('Workshops and games', 'Talleres y juegos'), visit: tr('Guided visits', 'Visitas guiadas'), experience: tr('Experiences', 'Experiencias'), sports: tr('Sports and walks', 'Deporte y paseos'), food: tr('Food and drink', 'Gastronomía'), shows: tr('Theatre and concerts', 'Teatro y conciertos'), allAgenda: tr('Full agenda', 'Agenda completa'),
+  allKinds: tr('All places', 'Todos los lugares'), beach: tr('Beaches', 'Playas'), trail: tr('Trails', 'Senderos'), heritage: tr('Heritage', 'Patrimonio'),
+  outdoor: tr('Outdoors', 'Al aire libre'), indoor: tr('Likely indoors', 'Probablemente interior'), unknown: tr('Setting unknown', 'Sin especificar'), music: tr('Music', 'Música'), theatre: tr('Theatre and shows', 'Teatro y espectáculos'), culture: tr('Culture', 'Cultura'), other: tr('Other', 'Otros'),
+  towns: tr('All towns', 'Todos los municipios'), anysetting: tr('Indoors or outdoors', 'Interior o exterior'), anyPrice: tr('Any price', 'Cualquier precio'), free: tr('Free', 'Gratis'),
+  recommended: tr('Best order', 'Orden recomendado'), name: tr('Name A–Z', 'Nombre A–Z'),
+  map: tr('Map', 'Mapa'), hidemap: tr('Hide map', 'Ocultar mapa'), save: tr('Save', 'Guardar'), unsave: tr('Remove from saved', 'Quitar de guardados'),
+  booking: tr('Book ahead', 'Con reserva'), also: tr('Also', 'También'), until: tr('Until', 'Hasta el'), seeSite: tr('Check time', 'Ver hora'),
+  ongoing: tr('Running over a longer period', 'Abiertos durante más tiempo'),
+  ongoingdesc: tr('These have no confirmed opening days in our data. Check with the organizer before you travel.', 'No tenemos confirmados los días de apertura. Consulta al organizador antes de ir.'),
+  noresults: tr('No plans match these filters', 'No hay planes con estos filtros'), fallback: tr('Clear the filters, or look at the next seven days.', 'Limpia los filtros o mira los próximos siete días.'),
+  nosaved: tr('Nothing saved yet', 'Todavía no hay nada guardado'), savehint: tr('Tap the bookmark next to any plan and it will wait for you here.', 'Toca el marcador junto a cualquier plan y lo encontrarás aquí.'),
+  reset: tr('Clear filters', 'Limpiar filtros'), loading: tr('Loading the forecast…', 'Cargando la previsión…'),
+  weatherfail: tr('The forecast is unavailable, so results are ordered by distance only.', 'La previsión no está disponible; los resultados se ordenan solo por distancia.'),
+  rain: tr('Rain possible, so indoor plans come first', 'Posible lluvia: primero los planes de interior'), dry: tr('No significant rain expected', 'No se espera lluvia significativa'), rainchance: tr('chance of rain', 'prob. de lluvia'),
+  km: tr('km away in a straight line', 'km en línea recta'), error: tr('The plans could not be loaded. Reload the page, or use the local calendars listed below.', 'No se han podido cargar los planes. Recarga la página o usa las agendas locales de abajo.'),
+  maperror: tr('The map could not be loaded.', 'No se ha podido cargar el mapa.'), updated: tr('Updated', 'Actualizado el'), stale: tr('may be out of date', 'puede estar desactualizado')
+};
+const SOURCES = {ivc: 'IVC / GVA', alicante: 'Ayuntamiento de Alicante', agenda_rss: 'Agenda Cultural Alicante', tourism: 'Costa Blanca Tourism', heritage: 'Generalitat Valenciana', trails: 'Generalitat Valenciana', beaches: 'Generalitat Valenciana'};
+const EVENT_CATS = ['discovery', 'market', 'festival', 'family', 'workshop', 'visit', 'experience', 'sports', 'food', 'shows', 'allAgenda'];
+const ICONS = {save: '<path d="M6 3.5h12v17l-6-4.6-6 4.6z"/>'};
+
+const $ = id => document.getElementById(id);
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const num = n => n.toLocaleString(NL);
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function icon(name) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = ICONS[name]; return s; }
+function link(text, url) { const a = el('a', '', text); try { const u = new URL(url, location.href); a.href = ['https:', 'http:'].includes(u.protocol) ? u.href : '#sources'; } catch { a.href = '#sources'; } a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
+function option(value, label) { const o = el('option', '', label); o.value = value; return o; }
+
+/* Dates: always Alicante's calendar day, whatever the visitor's time zone. */
+const today = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Madrid'}).format(new Date());
+const noon = s => new Date(s + 'T12:00:00Z');
+const shift = (s, n) => { const d = noon(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const fmt = s => new Intl.DateTimeFormat(NL, {day: 'numeric', month: 'short', year: s.slice(0, 4) !== today.slice(0, 4) ? 'numeric' : undefined, timeZone: 'UTC'}).format(noon(s));
+const fmtDay = s => { const x = new Intl.DateTimeFormat(NL, {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'}).format(noon(s)); return x[0].toUpperCase() + x.slice(1); };
+const FAR = '9999-12-31';
+function weekend() { const wd = noon(today).getUTCDay(); const sat = wd === 0 ? today : shift(today, 6 - wd); return [sat, wd === 0 ? today : shift(sat, 1)]; }
+function span() { return {today: [today, today], tomorrow: [shift(today, 1), shift(today, 1)], next7: [today, shift(today, 6)], weekend: weekend()}[dateFilter] || [today, FAR]; }
+const onDates = (r, from, to) => r.end >= from && r.start <= to && (!r.days || r.days.some(d => d >= from && d <= to));
+const firstDay = (r, from) => r.days ? r.days.find(d => d >= from) || r.end : r.start > from ? r.start : from;
+const isOngoing = r => !!r.program || (!r.days && (noon(r.end) - noon(r.start)) / 864e5 > 14);
+const startTime = r => (String(r.time || '').match(/\d{1,2}:\d{2}/) || ['99:99'])[0].padStart(5, '0');
+const isShow = r => ['theatre', 'music'].includes(r.category) || /\b(musical|ballet|concierto|recital|orquesta|mago|kids stories|teatro|espectaculo)\b/.test(norm(r.title));
+
+/* Tidy titles from the feeds for display; the record itself is untouched. */
+function titleOf(r) {
+  if (!ES && r.title_en) return r.title_en;
+  let s = r.title.replace(/\s+/g, ' ').replace(/\s+-\s+(lunes|martes|miércoles|jueves|viernes|sábado|domingo)\s+\d.*$/i, '').trim();
+  if (/^[“"][^“”"]*[”"]$/.test(s)) s = s.slice(1, -1);
+  const letters = s.replace(/[^\p{L}]/gu, '');
+  if (letters.length > 5 && letters === letters.toUpperCase()) {
+    s = s.toLowerCase().replace(/(^|[:.]\s+)(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+    for (const w of ['Calp', 'Calpe', 'Navidad', 'La Merced', 'Baños de la Reina', ...Object.keys(data.towns)]) s = s.replace(new RegExp(`(?<!\\p{L})${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\p{L})`, 'giu'), w);
+  }
+  return s;
+}
+function sourceOf(r) { const s = SOURCES[r.source] || r.source; return ES ? s.replace(/^(.*) City Council$/, 'Ayuntamiento de $1').replace(/^(.*) Tourist Information$/, 'Turismo de $1').replace('Costa Blanca Tourism', 'Turismo Costa Blanca') : s; }
+function distance(a, b) { if (!a || !b) return null; const q = d => d * Math.PI / 180; const x = Math.sin(q(a[0] - b[0]) / 2) ** 2 + Math.cos(q(a[0])) * Math.cos(q(b[0])) * Math.sin(q(a[1] - b[1]) / 2) ** 2; return 12742 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)); }
+const mapURL = r => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(r.precision === 'registered' && r.coord ? r.coord.join(',') : [r.venue || r.title, r.town, 'Alicante, Spain'].filter(Boolean).join(', '));
+
+/* State */
+const PAGE = 24, MODES = ['events', 'explore', 'plan', 'saved'];
+let data = null, mode = 'events', dateFilter = 'weekend', cat = 'discovery', limit = PAGE, forecast = null, request = 0;
+let map = null, layer = null, mapOn = false, rows = [];
+let saved = new Set(); try { saved = new Set(JSON.parse(localStorage.getItem('cb-saved-v1') || '[]')); } catch {}
+
+function inCategory(r, c) {
+  if (mode === 'explore') return c === 'allKinds' || r.kind === c;
+  if (mode !== 'events' || c === 'allAgenda') return true;
+  if (c === 'discovery') return !!r.discovery;
+  if (c === 'shows') return isShow(r) && !r.discovery;
+  return r.category === c && !!r.discovery;
+}
+function matchesInterest(r, i) { return i === 'all' || i === r.category || i === 'outdoor' && r.setting === 'outdoor' || i === 'culture' && ['culture', 'visit', 'theatre', 'music'].includes(r.category) || i === 'family' && ['workshop', 'experience'].includes(r.category); }
+
+/* Everything except the category, so that each category can show its count. */
+function base() {
+  const q = norm($('search').value.trim()), town = $('townFilter').value, setting = $('settingFilter').value, [from, to] = span();
+  const origin = data.towns[$('origin').value], radius = +$('radius').value, day = $('planDate').value || today, interest = $('interest').value;
+  return data.records.filter(r => {
+    const ev = r.kind === 'event';
+    if (mode === 'events' && (!ev || !onDates(r, from, to) || $('priceFilter').value === 'free' && r.free !== true)) return false;
+    if (mode === 'explore' && ev) return false;
+    if (mode === 'saved' && !saved.has(r.id)) return false;
+    if (mode === 'plan') {
+      if (r.kind === 'heritage' || ev && (!r.discovery || !onDates(r, day, day)) || !matchesInterest(r, interest)) return false;
+      const d = distance(origin, r.coord); if (d === null || d > radius) return false;
+    }
+    if (town !== 'all' && r.town !== town || setting !== 'all' && r.setting !== setting) return false;
+    return !q || norm([r.title, r.title_en, r.town, r.venue, r.code, r.municipalities, r.heritage_type, T[r.category]].join(' ')).includes(q);
+  });
+}
+function order(list) {
+  const byName = (a, b) => titleOf(a).localeCompare(titleOf(b), NL);
+  if ($('sort').value === 'name') return list.sort(byName);
+  if (mode === 'plan') {
+    const origin = data.towns[$('origin').value], wet = forecast && (forecast.rain >= 45 || forecast.precip > 2);
+    const score = r => (wet ? ({indoor: -60, outdoor: 50}[r.setting] || 0) : 0) + (r.kind === 'event' ? (isOngoing(r) ? -6 : -12) : -5) + (distance(origin, r.coord) || 0);
+    return list.sort((a, b) => score(a) - score(b) || byName(a, b));
+  }
+  if (mode === 'explore') { const k = {beach: 0, trail: 1, heritage: 2}; return list.sort((a, b) => k[a.kind] - k[b.kind] || byName(a, b)); }
+  const key = r => r.kind === 'event' ? firstDay(r, span()[0]) + startTime(r) : FAR;
+  return list.sort((a, b) => key(a).localeCompare(key(b)) || byName(a, b));
+}
+
+/* One plan */
+function whenText(r) {
+  if (r.days) { const d = r.days.filter(x => x >= today); return d.slice(0, 4).map(fmt).join(', ') + (d.length > 4 ? '…' : ''); }
+  if (r.start === r.end) return fmt(r.start);
+  return r.start <= today ? `${T.until} ${fmt(r.end)}` : `${fmt(r.start)} – ${fmt(r.end)}`;
+}
+function saveButton(r) {
+  const b = el('button', 'save'); b.type = 'button'; b.append(icon('save'));
+  const paint = () => { const on = saved.has(r.id); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', `${T.save}: ${titleOf(r)}`); b.title = on ? T.unsave : T.save; };
+  b.addEventListener('click', () => {
+    saved.has(r.id) ? saved.delete(r.id) : saved.add(r.id);
+    try { localStorage.setItem('cb-saved-v1', JSON.stringify([...saved])); } catch {}
+    if (mode === 'saved') render(); else document.querySelectorAll('.save').forEach(x => x.paint());
+  });
+  b.paint = paint; paint(); return b;
+}
+function row(r, timed) {
+  const ev = r.kind === 'event', x = el('article', 'row k-' + r.category), body = el('div');
+  const slots = String(r.time || '').split(' / ').filter(Boolean), [start, end] = (slots[0] || '').split('–');
+  if (timed) { const t = el('div', 'time', start || ''); if (end || !start) t.append(el('small', '', end ? tr('to ', 'a ') + end : T.seeSite)); x.append(t); }
+  const h = el('h3'), a = link(titleOf(r), r.url); if (!ES && !r.title_en) a.lang = 'es'; h.append(a); body.append(h);
+  const where = el('p', 'where'); where.append(el('b', '', r.town)); if (r.venue && norm(r.venue) !== norm(r.town)) where.append(', ' + r.venue.replace(` (${r.town})`, '')); body.append(where);
+  const facts = [];
+  if (ev) {
+    if (!timed) facts.push(whenText(r) + (r.time ? ', ' + r.time : ''));
+    else { if (slots.length > 1) facts.push(`${T.also} ${slots.slice(1).join(', ')}`); if (r.start !== r.end && dateFilter !== 'weekend') facts.push(whenText(r)); }
+    const note = ES ? r.note_es || r.note : r.note; if (note) facts.push(note);
+  } else if (r.kind === 'trail') facts.push([r.code, num(Math.round(r.length / 100) / 10) + ' km', r.duration, r.difficulty && tr('difficulty: ', 'dificultad: ') + (tr({Baja: 'easy', Media: 'moderate', Alta: 'hard'}[r.difficulty], '') || r.difficulty.toLowerCase())].filter(Boolean).join(', '));
+  else if (r.kind === 'heritage' && r.heritage_type) facts.push(r.heritage_type);
+  if (mode === 'plan') { const d = distance(data.towns[$('origin').value], r.coord); if (d >= 1) facts.push(`${Math.round(d)} ${T.km}`); }
+  for (const f of facts) body.append(el('p', 'info', f));
+  const tags = el('div', 'tagline'); tags.append(el('span', 'kind', T[r.kind === 'trail' ? 'trail' : r.category] || r.category));
+  if (r.booking) tags.append(el('span', 'flag', T.booking));
+  if (r.free) tags.append(el('span', 'flag', T.free)); else if (r.price) tags.append(el('span', '', r.price));
+  tags.append(link(sourceOf(r), r.url), link(T.map, mapURL(r))); body.append(tags);
+  x.append(body, saveButton(r)); return x;
+}
+
+/* Rendering */
+function buttons(id, keys, selected, pick, counts) {
+  const box = $(id), left = box.scrollLeft, focus = document.activeElement?.dataset?.key, had = box.contains(document.activeElement);
+  box.hidden = !keys.length;
+  box.replaceChildren(...keys.map(k => { const b = el('button', '', T[k]); b.type = 'button'; b.dataset.key = k; b.setAttribute('aria-pressed', k === selected); if (counts) b.append(el('span', '', num(counts[k]))); b.addEventListener('click', () => pick(k)); return b; }));
+  box.scrollLeft = left; if (had) box.querySelector(`[data-key="${focus}"]`)?.focus({preventScroll: true});
+}
+function grid(list, cls = 'grid') { const g = el('div', cls); g.append(...list.map(r => row(r, false))); return g; }
+function group(title, list) { const s = el('section', 'group'), h = el('h2', '', title); h.append(' ', el('small', '', num(list.length) + ' ' + (list.length === 1 ? 'plan' : tr('plans', 'planes')))); s.append(h, ...list.map(r => row(r, true))); return s; }
+
+function render() {
+  if (!data) return;
+  const pool = base(), keys = mode === 'events' ? EVENT_CATS : mode === 'explore' ? ['allKinds', 'beach', 'trail', 'heritage'] : [];
+  const counts = Object.fromEntries(keys.map(k => [k, pool.filter(r => inCategory(r, k)).length]));
+  buttons('dateTabs', mode === 'events' ? ['weekend', 'today', 'tomorrow', 'next7', 'allDates'] : [], dateFilter, k => { dateFilter = k; limit = PAGE; render(); });
+  buttons('categoryTabs', keys.filter(k => counts[k] || k === cat || k === keys[0]), cat, k => { cat = k; limit = PAGE; render(); }, counts);
+  rows = order(pool.filter(r => inCategory(r, cat)));
+
+  const [from, to] = span(), towns = new Set(rows.map(r => r.town)).size;
+  $('title').textContent = mode === 'events' ? T['h_' + dateFilter] : T[mode];
+  $('intro').textContent = mode !== 'events' ? T[mode + 'desc'] : !rows.length ? '' : (to === FAR ? '' : (from === to ? fmtDay(from) : new Intl.DateTimeFormat(NL, {day: 'numeric', month: 'long', timeZone: 'UTC'}).formatRange(noon(from), noon(to))) + ': ') + tr(`${rows.length} ${rows.length === 1 ? 'plan' : 'plans'} in ${towns} ${towns === 1 ? 'town' : 'towns'} across Alicante province.`, `${rows.length} ${rows.length === 1 ? 'plan' : 'planes'} en ${towns} ${towns === 1 ? 'municipio' : 'municipios'} de la provincia de Alicante.`);
+  $('resultCount').textContent = `${num(rows.length)} ${mode === 'events' ? (rows.length === 1 ? 'plan' : tr('plans', 'planes')) : (rows.length === 1 ? tr('result', 'resultado') : tr('results', 'resultados'))}`;
+  $('priceNote').hidden = mode !== 'events';
+  $('reset').hidden = !(cat !== keys[0] && keys.length || $('search').value || ['townFilter', 'settingFilter', 'priceFilter'].some(i => $(i).value !== 'all') || $('sort').value !== 'recommended');
+
+  const out = $('results'); let hidden = false; out.replaceChildren();
+  if (!rows.length) {
+    const box = el('div', 'wrap'), e = el('div', 'empty'); e.append(el('h2', '', mode === 'saved' ? T.nosaved : T.noresults), el('p', '', mode === 'saved' ? T.savehint : T.fallback)); box.append(e); out.append(box);
+  } else if (mode === 'events' && $('sort').value !== 'name') {
+    const dated = rows.filter(r => !isOngoing(r)), ongoing = rows.filter(isOngoing), days = new Map();
+    const each = from !== to && to === shift(from, 1); // a weekend shows a plan on both of its days
+    const put = (d, r) => { if (!days.has(d)) days.set(d, []); days.get(d).push(r); };
+    const shown = to === FAR ? dated.slice(0, limit) : dated; hidden = shown.length < dated.length;
+    for (const r of shown) if (each) { for (const d of [from, to]) if (onDates(r, d, d)) put(d, r); } else put(firstDay(r, from), r);
+    if (days.size) {
+      const box = el('div', 'wrap'), g = el('div', 'days' + (days.size === 1 ? ' single' : ''));
+      for (const d of [...days.keys()].sort()) g.append(group(fmtDay(d), days.get(d).sort((a, b) => startTime(a).localeCompare(startTime(b)))));
+      box.append(g); out.append(box);
+    }
+    if (ongoing.length && !hidden) { const band = el('section', 'band'), box = el('div', 'wrap'); box.append(el('h2', '', T.ongoing), el('p', '', T.ongoingdesc), grid(ongoing)); band.append(box); out.append(band); }
+  } else { const box = el('div', 'wrap'); box.append(grid(rows.slice(0, limit), 'grid plain')); out.append(box); hidden = rows.length > limit; }
+  $('more').parentNode.hidden = !hidden;
+  if (mapOn) drawMap();
+}
+
+function setMode(m) {
+  mode = m; cat = m === 'explore' ? 'allKinds' : 'discovery'; dateFilter = 'weekend'; limit = PAGE; forecast = null; request++;
+  $('search').value = ''; for (const i of ['settingFilter', 'priceFilter', 'townFilter']) $(i).value = 'all'; $('sort').value = 'recommended';
+  const towns = [...new Set(data.records.filter(r => r.town && (m === 'events' ? r.kind === 'event' && r.end >= today : m !== 'explore' || r.kind !== 'event')).map(r => r.town))].sort((a, b) => a.localeCompare(b, NL));
+  $('townFilter').replaceChildren(option('all', T.towns), ...towns.map(x => option(x, x)));
+  document.querySelectorAll('.nav a').forEach(a => a.hash === '#' + m ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('hero').classList.toggle('compact', m !== 'events'); $('planner').hidden = m !== 'plan'; $('finder').hidden = m === 'plan'; $('priceFilter').hidden = m !== 'events'; $('weather').hidden = true;
+  render();
+}
+function route(first) { const m = location.hash.slice(1); if (MODES.includes(m) || first) { setMode(MODES.includes(m) ? m : 'events'); if (!first) window.scrollTo({top: 0, behavior: 'instant'}); } }
+
+/* Map: Leaflet is only downloaded when someone opens it. */
+let leaflet = null;
+function loadLeaflet() { return leaflet ||= new Promise((ok, fail) => { const c = el('link'); c.rel = 'stylesheet'; c.href = 'leaflet.css'; document.head.prepend(c); const s = el('script'); s.src = 'leaflet.js'; s.onload = ok; s.onerror = () => { leaflet = null; fail(); }; document.head.append(s); }); }
+async function drawMap() {
+  try { await loadLeaflet(); } catch { $('map').textContent = T.maperror; return; }
+  if (!mapOn) return;
+  if (!map) { map = L.map('map', {scrollWheelZoom: false}).setView([38.49, -.43], 9); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map); layer = L.layerGroup().addTo(map); }
+  layer.clearLayers(); const spots = new Map();
+  for (const r of rows) if (r.coord) { const k = r.coord.join(','); if (!spots.has(k)) spots.set(k, []); spots.get(k).push(r); }
+  for (const list of spots.values()) {
+    const p = el('div'); p.append(el('h3', '', list.length > 1 ? `${list[0].town}: ${list.length}` : list[0].town));
+    for (const r of list.slice(0, 6)) { const line = el('p'); line.append(link(titleOf(r), r.url)); p.append(line); }
+    if (list.length > 6) p.append(el('small', '', `+${list.length - 6}`));
+    L.circleMarker(list[0].coord, {radius: list.length > 1 ? Math.min(18, 8 + Math.log2(list.length) * 2) : 7, color: '#fff', weight: 2, fillColor: '#cf2f25', fillOpacity: 1}).bindPopup(p).addTo(layer);
+  }
+  map.invalidateSize(); const c = [...spots.values()].map(l => l[0].coord); if (c.length) map.fitBounds(c, {padding: [30, 30], maxZoom: 14});
+}
+
+/* Planner weather */
+const cache = new Map();
+async function weather() {
+  const mine = ++request, town = $('origin').value, day = $('planDate').value, [lat, lon] = data.towns[town], box = $('weather');
+  box.hidden = false; box.textContent = T.loading;
+  try {
+    let d = cache.get(town);
+    if (!d) { const p = new URLSearchParams({latitude: lat, longitude: lon, daily: 'temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum', timezone: 'Europe/Madrid', forecast_days: 7}); const res = await fetch('https://api.open-meteo.com/v1/forecast?' + p, {signal: AbortSignal.timeout(12000)}); if (!res.ok) throw 0; d = (await res.json()).daily; cache.set(town, d); }
+    if (mine !== request) return;
+    const i = d.time.indexOf(day); if (i < 0) throw 0;
+    forecast = {rain: d.precipitation_probability_max[i], precip: d.precipitation_sum[i]};
+    box.replaceChildren(el('strong', '', `${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°`), el('span', '', `${town}, ${fmt(day)}: ${forecast.rain ?? '–'}% ${T.rainchance}`), el('span', '', forecast.rain >= 45 || forecast.precip > 2 ? T.rain : T.dry), link('Open-Meteo', 'https://open-meteo.com/'));
+    render();
+  } catch { if (mine === request) box.textContent = T.weatherfail; }
+}
+
+/* Start */
+$('settingFilter').replaceChildren(option('all', T.anysetting), ...['indoor', 'outdoor', 'unknown'].map(k => option(k, T[k])));
+$('priceFilter').replaceChildren(option('all', T.anyPrice), option('free', T.free));
+$('sort').replaceChildren(...['recommended', 'name'].map(k => option(k, T[k])));
+const again = () => { limit = PAGE; render(); };
+$('search').addEventListener('input', again);
+for (const i of ['townFilter', 'settingFilter', 'priceFilter', 'sort']) $(i).addEventListener('change', again);
+for (const i of ['origin', 'radius', 'interest', 'planDate']) $(i).addEventListener('change', () => { forecast = null; request++; $('weather').hidden = true; again(); });
+$('makePlan').addEventListener('click', () => { if (data) weather(); });
+$('reset').addEventListener('click', () => { const d = dateFilter; setMode(mode); dateFilter = d; render(); });
+$('more').addEventListener('click', () => { limit += PAGE; render(); });
+$('filterToggle').addEventListener('click', e => { const on = $('moreFilters').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', on); });
+$('mapToggle').addEventListener('click', e => { mapOn = !mapOn; $('mapPanel').hidden = !mapOn; e.currentTarget.setAttribute('aria-pressed', mapOn); $('mapLabel').textContent = mapOn ? T.hidemap : T.map; if (mapOn) drawMap(); });
+addEventListener('hashchange', () => { if (data) route(false); });
+fetch('data.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
+  data = j;
+  $('origin').replaceChildren(...Object.keys(j.towns).sort((a, b) => a.localeCompare(b, NL)).map(x => option(x, x))); $('origin').value = 'Alicante';
+  $('planDate').min = $('planDate').value = today; $('planDate').max = shift(today, 6);
+  $('freshness').textContent = `${T.updated} ${fmt(j.updated)}${j.updated < shift(today, -3) ? ', ' + T.stale : ''}`;
+  route(true);
+}).catch(() => { const b = el('div', 'wrap'); b.append(el('p', 'empty', T.error)); $('results').replaceChildren(b); });
