@@ -4,6 +4,8 @@ import json
 import math
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -38,8 +40,14 @@ def inferred_town(location):
 
 def get(url):
     r=urllib.request.Request(url,headers={'User-Agent':'CostaBlancaExplorer/1.0 (public data; one daily refresh)'})
-    with urllib.request.urlopen(r,timeout=45) as response:
-        return response.read(25_000_001)
+    for attempt in (1,2):
+        try:
+            with urllib.request.urlopen(r,timeout=45) as response:
+                return response.read(25_000_001)
+        except urllib.error.HTTPError:raise
+        except OSError:
+            if attempt==2:raise
+            time.sleep(5)
 
 
 class TourismCards(HTMLParser):

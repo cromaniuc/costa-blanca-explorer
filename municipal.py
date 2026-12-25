@@ -53,8 +53,16 @@ def times(text):
     return ' / '.join(out) or None
 
 
+def single_time(record):
+    """Several times over several days cannot be matched to a day, so none is shown."""
+    when = times(record['time'] or '')
+    return None if when and ' / ' in when and record['start'] != record['end'] and not record.get('days') else when
+
+
 def classify(title, kind='', venue=''):
     t, k, v = norm(title), norm(kind), norm(venue)
+    if re.search(r'\b(mayores|jubilados|pensionistas)\b', t):
+        return 'other'  # for a closed group, so not an outing to recommend
     if 'exposicion' in t or 'exposicion' in k:
         return 'culture'
     if k == 'musica' or re.search(r'\b(concierto|recital|orquesta|sinfonica|tributo|choir|zarzuela)\b', t):
@@ -140,23 +148,23 @@ def torrevieja_detail(page):
     rows = lines(page)
     names = [norm(x) for x in rows]
 
-    def after(label, stop=()):
-        if label not in names:
-            return ''
-        out = []
-        for raw, n in zip(rows[names.index(label) + 1:], names[names.index(label) + 1:]):
-            if n in stop or n in ('direccion', 'contacto', 'horarios', 'tarifas', 'canal de reserva', 'pie de pagina'):
-                break
-            out.append(raw)
-            if len(out) == 3:
-                break
-        return ' '.join(out)
+    def after(label):
+        # The page repeats some labels, so use the last one that is followed by a value.
+        for i in reversed([i for i, n in enumerate(names) if n == label]):
+            out = []
+            for raw, n in list(zip(rows, names))[i + 1:i + 4]:
+                if n in ('direccion', 'contacto', 'horarios', 'tarifas', 'canal de reserva', 'pie de pagina'):
+                    break
+                out.append(raw)
+            if out:
+                return ' '.join(out)
+        return ''
 
     fee = norm(after('tarifas'))
     # "Gratuita para menores" is a discount, so only a plain statement counts as free.
     free = bool(re.search(r'\b(actividad|entrada|visita|acceso|evento)( es)? (gratuit[ao]|libre)\b(?! para)', fee))
     address = after('direccion')
-    return dict(venue=address.split(',')[0].strip(' .'), when=times(re.sub(r'(?i)duraci[oó]n.*', '', after('horarios'))),
+    return dict(venue=re.split(r',| \(|\. ', address)[0].strip(' .'), when=times(re.sub(r'(?i)duraci[oó]n.*', '', after('horarios'))),
                 free=free, booking=bool(re.search(r'reserva previa|inscripcion previa|con reserva', fee)))
 
 
@@ -185,7 +193,9 @@ def torrevieja(fetch, today, pause=1):
             info = torrevieja_detail(decode(fetch(url)))
         except Exception as e:
             print('Torrevieja detail unavailable:', url, e)
-        out.append(build('torrevieja', 'Torrevieja', url, title, start, end, classify(title, r['kind'], info.get('venue', '')), today, **info))
+        record = build('torrevieja', 'Torrevieja', url, title, start, end, classify(title, r['kind'], info.get('venue', '')), today, **info)
+        record['time'] = single_time(record)
+        out.append(record)
     return out
 
 

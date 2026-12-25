@@ -5,7 +5,7 @@ from refresh import split_names
 
 TODAY = '2026-12-25'
 CARD = '<article><a href="/es/evento/{0}"><img alt="x"><span>{1}</span><h3>{2}</h3><time>{3}</time> - <time>{4}</time><p>texto</p></a></article>'
-DETAIL = '<h3>Información general y contacto</h3><div><div>Dirección</div><p>{0}</p></div><div><div>Contacto</div><a>Web</a></div><div><div>Horarios</div><p>{1}</p></div><button>Tarifas</button><div><p>{2}</p></div><button>Canal de reserva</button>'
+DETAIL = '<h3>Información general y contacto</h3><div><div>Dirección</div><p>{0}</p></div><div><div>Contacto</div><a>Web</a></div><div><div>Horarios</div><p>{1}</p></div><button>Tarifas</button><div><div>Tarifas</div><p>{2}</p></div><button>Canal de reserva</button>'
 T0 = CARD.format('nav', 'Fiestas y tradiciones', 'Navidad en Torrevieja 2026-2027', '11 Diciembre 2026', '5 Enero 2027') + CARD.format('mercado', '', 'Mercado Navideño de Torrevieja', '18 Diciembre 2026', '27 Diciembre 2026') + '<a href="?page=1">2</a>'
 T1 = CARD.format('eco', 'Naturaleza', 'Ecoruta guiada · La laguna', '7 Febrero 2027', '7 Febrero 2027') + CARD.format('ost', 'Música', 'Concierto de Año Nuevo y Reyes', '9 Enero 2027', '9 Enero 2027')
 
@@ -26,12 +26,12 @@ C0 = ''.join([block('4 diciembre al 10 enero', 'PROGRAMACION NAVIDAD EN EL CAMPE
 class Tests(unittest.TestCase):
     def test_torrevieja(self):
         pages = {'?page=0': T0, '?page=1': T1, '/eco': DETAIL.format('Laguna de La Mata, Parque Natural', '10:00h', 'Actividad gratuita con reserva previa.'),
-                 '/ost': DETAIL.format('Auditorio Internacional, Torrevieja', '20:30 h. Duración aprox. 95 min', '20 €'), '/mercado': DETAIL.format('Paseo Vista Alegre', 'De 12:00 a 00:00', '')}
+                 '/ost': DETAIL.format('Auditorio Internacional (Partida de la Loma, s/n)', '20:30 h. Duración aprox. 95 min', '20 €'), '/mercado': DETAIL.format('Paseo Vista Alegre', 'De 12:00 a 00:00', '')}
         r = m.torrevieja(lambda u: next(v for k, v in pages.items() if u.endswith(k)).encode(), TODAY, 0)
         self.assertEqual([x['category'] for x in r], ['market', 'visit', 'music'])
         market, eco, ost = r
         self.assertEqual((eco['start'], eco['time'], eco['venue'], eco['free'], eco['booking'], eco['discovery']), ('2027-02-07', '10:00', 'Laguna de La Mata', True, True, True))
-        self.assertEqual((ost['time'], ost['free'], ost['discovery'], ost['setting']), ('20:30', False, False, 'indoor'))
+        self.assertEqual((ost['time'], ost['venue'], ost['free'], ost['discovery'], ost['setting']), ('20:30', 'Auditorio Internacional', False, False, 'indoor'))
         self.assertEqual((market['time'], market['program']), ('12:00–00:00', True))
 
     def test_campello(self):
@@ -53,6 +53,12 @@ class Tests(unittest.TestCase):
     def test_dates_around_new_year(self):
         self.assertEqual(m.loose_dates('Del 29 al 30 diciembre', TODAY), ('2026-12-29', '2026-12-30'))
         self.assertEqual(m.loose_dates('4 diciembre al 10 enero', '2027-01-08'), ('2026-12-04', '2027-01-10'))
+
+    def test_times_and_closed_groups(self):
+        one = dict(time=', S - 18:30 h.', start='2026-12-26', end='2026-12-26')
+        self.assertEqual(m.single_time(one), '18:30')
+        self.assertIsNone(m.single_time(dict(one, time='20:00 h, S 17:00 h', end='2026-12-27')))
+        self.assertEqual(m.classify('GRAN NOCHEVIEJA DE MAYORES'), 'other')
 
     def test_duplicates(self):
         known = [dict(kind='event', title='Carrera popular San Silvestre', town='El Campello', start='2026-12-26', end='2026-12-26')]

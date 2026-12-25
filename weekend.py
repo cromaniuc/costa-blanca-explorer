@@ -148,9 +148,11 @@ def selected_base(r):
     return None
 
 def enhance(data,raw=None,beni_raw=None,fetch=get):
+    import municipal
     today=data['updated']
     old=[r for r in data['records'] if not r.get('weekend_record')]
     for r in old:
+        if r.get('time'):r['time']=municipal.single_time(r)
         c=selected_base(r)
         if c:
             r['category']=c
@@ -173,7 +175,6 @@ def enhance(data,raw=None,beni_raw=None,fetch=get):
         status['benidorm']=None
     for r in picks:
         r['weekend_record']=True;r['discovery']=True
-    import municipal
     for key,read in (('torrevieja',municipal.torrevieja),('campello',municipal.campello)):
         try:
             extra=municipal.new_only(read(fetch,today),old+picks)
